@@ -2,7 +2,7 @@
 
 EmailSmith is a browser-based email signature designer with a live preview and exports for rich email HTML, raw HTML, and Typst source.
 
-[Try the deployed app](https://email.barknote.top)
+[Try the deployed app](https://email.toolsmith.online)
 
 ## Features
 
