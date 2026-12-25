@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { socialPlatforms, type SignatureData, type SocialPlatform } from '$lib/types';
-	import { MAX_URL_LENGTH } from '$lib/signature-schema';
-	import { getSocialIcon } from '$lib/social-icons';
-	import { resolveSocialUrl } from '$lib/links';
-	import { moveAt } from '$lib/reorder';
+	import { socialPlatforms, type SignatureData, type SocialPlatform } from '#lib/types.js';
+	import { MAX_URL_LENGTH } from '#lib/signature-schema.js';
+	import { getSocialIcon } from '#lib/social-icons.js';
+	import { resolveSocialUrl } from '#lib/links.js';
+	import { moveAt } from '#lib/reorder.js';
 	import EntryCard from '../EntryCard.svelte';
 
 	let { data = $bindable() }: { data: SignatureData } = $props();

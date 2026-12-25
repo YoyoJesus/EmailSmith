@@ -8,7 +8,7 @@
 
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { nextMenuIndex } from '$lib/menu-navigation';
+	import { nextMenuIndex } from '#lib/menu-navigation.js';
 
 	let {
 		tabs,

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { SignatureData } from '$lib/types';
-	import { MAX_URL_LENGTH } from '$lib/signature-schema';
+	import type { SignatureData } from '#lib/types.js';
+	import { MAX_URL_LENGTH } from '#lib/signature-schema.js';
 
 	let { data = $bindable() }: { data: SignatureData } = $props();
 	const uid = $props.id();

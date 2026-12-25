@@ -12,28 +12,28 @@
 		saveLibrary,
 		STORAGE_KEY,
 		type SignatureLibrary,
-	} from '$lib/store';
-	import { footerStore } from '$lib/footer-store';
-	import { OWNED_LOCAL_STORAGE_KEYS, removeOwnedStorageKeys } from '$lib/clear-browser-data';
-	import { generateSignatureHtml } from '$lib/html-generator';
-	import { generateTypstCode } from '$lib/typst-generator';
-	import { downloadBlob, fileStem, htmlDocument, renderPng, type DownloadKind } from '$lib/download';
-	import { compatibilityWarnings } from '$lib/email-compat';
-	import { copyMessage, copyPlainText, copyRichHtml, type CopyAction, type CopyOutcome } from '$lib/clipboard';
-	import { defaultSignatureData, type SignatureData } from '$lib/types';
-	import AppHeader, { type ViewMode } from '$lib/components/AppHeader.svelte';
-	import AppFooter from '$lib/components/AppFooter.svelte';
-	import ClearDataModal from '$lib/components/ClearDataModal.svelte';
-	import PreviewPanel from '$lib/components/PreviewPanel.svelte';
-	import TabBar, { type EditorTab } from '$lib/components/TabBar.svelte';
-	import SignatureManager from '$lib/components/SignatureManager.svelte';
-	import InfoForm from '$lib/components/forms/InfoForm.svelte';
-	import PhotoForm from '$lib/components/forms/PhotoForm.svelte';
-	import ContactForm from '$lib/components/forms/ContactForm.svelte';
-	import SocialForm from '$lib/components/forms/SocialForm.svelte';
-	import LayoutForm from '$lib/components/forms/LayoutForm.svelte';
-	import FontsForm from '$lib/components/forms/FontsForm.svelte';
-	import ColorsForm from '$lib/components/forms/ColorsForm.svelte';
+	} from '#lib/store.js';
+	import { footerStore } from '#lib/footer-store.js';
+	import { OWNED_LOCAL_STORAGE_KEYS, removeOwnedStorageKeys } from '#lib/clear-browser-data.js';
+	import { generateSignatureHtml } from '#lib/html-generator.js';
+	import { generateTypstCode } from '#lib/typst-generator.js';
+	import { downloadBlob, fileStem, htmlDocument, renderPng, type DownloadKind } from '#lib/download.js';
+	import { compatibilityWarnings } from '#lib/email-compat.js';
+	import { copyMessage, copyPlainText, copyRichHtml, type CopyAction, type CopyOutcome } from '#lib/clipboard.js';
+	import { defaultSignatureData, type SignatureData } from '#lib/types.js';
+	import AppHeader, { type ViewMode } from '#lib/components/AppHeader.svelte';
+	import AppFooter from '#lib/components/AppFooter.svelte';
+	import ClearDataModal from '#lib/components/ClearDataModal.svelte';
+	import PreviewPanel from '#lib/components/PreviewPanel.svelte';
+	import TabBar, { type EditorTab } from '#lib/components/TabBar.svelte';
+	import SignatureManager from '#lib/components/SignatureManager.svelte';
+	import InfoForm from '#lib/components/forms/InfoForm.svelte';
+	import PhotoForm from '#lib/components/forms/PhotoForm.svelte';
+	import ContactForm from '#lib/components/forms/ContactForm.svelte';
+	import SocialForm from '#lib/components/forms/SocialForm.svelte';
+	import LayoutForm from '#lib/components/forms/LayoutForm.svelte';
+	import FontsForm from '#lib/components/forms/FontsForm.svelte';
+	import ColorsForm from '#lib/components/forms/ColorsForm.svelte';
 
 	let library: SignatureLibrary = $state(createLibrary());
 	let data: SignatureData = $state(structuredClone(defaultSignatureData));

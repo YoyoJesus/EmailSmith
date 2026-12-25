@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { defaultSignatureData, fontFamilies, type FontSettings, type SignatureData } from '$lib/types';
-	import { FONT_SIZE_LIMITS } from '$lib/signature-schema';
+	import { defaultSignatureData, fontFamilies, type FontSettings, type SignatureData } from '#lib/types.js';
+	import { FONT_SIZE_LIMITS } from '#lib/signature-schema.js';
 
 	let { data = $bindable() }: { data: SignatureData } = $props();
 	const uid = $props.id();

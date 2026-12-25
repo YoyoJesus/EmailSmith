@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { SignatureData } from '$lib/types';
-	import { IMAGE_SIZE_LIMITS, MAX_URL_LENGTH } from '$lib/signature-schema';
-	import { MAX_UPLOAD_BYTES, resizeProfileImage } from '$lib/profile-image';
+	import type { SignatureData } from '#lib/types.js';
+	import { IMAGE_SIZE_LIMITS, MAX_URL_LENGTH } from '#lib/signature-schema.js';
+	import { MAX_UPLOAD_BYTES, resizeProfileImage } from '#lib/profile-image.js';
 
 	let { data = $bindable() }: { data: SignatureData } = $props();
 	const uid = $props.id();

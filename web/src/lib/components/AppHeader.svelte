@@ -4,10 +4,10 @@
 
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { nextMenuIndex } from '$lib/menu-navigation';
-	import { footerStore } from '$lib/footer-store';
-	import type { CopyAction, CopyOutcome } from '$lib/clipboard';
-	import type { DownloadKind } from '$lib/download';
+	import { nextMenuIndex } from '#lib/menu-navigation.js';
+	import { footerStore } from '#lib/footer-store.js';
+	import type { CopyAction, CopyOutcome } from '#lib/clipboard.js';
+	import type { DownloadKind } from '#lib/download.js';
 
 	let {
 		viewMode = $bindable(),

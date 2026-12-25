@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ViewMode } from './AppHeader.svelte';
-	import { CLIENT_MODES, simulateClient, type ClientMode, type CompatibilityWarning } from '$lib/email-compat';
+	import { CLIENT_MODES, simulateClient, type ClientMode, type CompatibilityWarning } from '#lib/email-compat.js';
 	import InstallGuide from './InstallGuide.svelte';
 
 	let {

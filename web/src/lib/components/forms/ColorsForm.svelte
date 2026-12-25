@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { defaultSignatureData, type ColorSettings, type SignatureData } from '$lib/types';
+	import { defaultSignatureData, type ColorSettings, type SignatureData } from '#lib/types.js';
 
 	let { data = $bindable() }: { data: SignatureData } = $props();
 	const uid = $props.id();

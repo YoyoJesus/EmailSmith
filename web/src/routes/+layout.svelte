@@ -1,6 +1,6 @@
 <script>
 	import '../app.css';
-	import MobileWarning from '$lib/components/MobileWarning.svelte';
+	import MobileWarning from '#lib/components/MobileWarning.svelte';
 	let { children } = $props();
 </script>
 
