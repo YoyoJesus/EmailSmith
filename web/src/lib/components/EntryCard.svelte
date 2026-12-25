@@ -22,9 +22,9 @@
 
 <div class="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
 	<div class="flex flex-wrap items-center justify-between gap-2">
-		<span class="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-gray-500 ring-1 ring-gray-200"
-			>#{index + 1}</span
-		>
+		<span class="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-gray-500 ring-1 ring-gray-200">
+			#{index + 1}
+		</span>
 		<div class="flex items-center gap-2">
 			<MoveControls {index} {count} {label} {onMove} />
 			<button type="button" class="remove text-sm" aria-label={`Remove ${label}`} onclick={onRemove}>Remove</button>

@@ -137,8 +137,10 @@
 								? 'bg-white text-gray-900 shadow-sm'
 								: 'text-gray-600 hover:text-gray-900'}"
 							aria-pressed={viewMode === mode.id}
-							onclick={() => (viewMode = mode.id)}>{mode.label}</button
+							onclick={() => (viewMode = mode.id)}
 						>
+							{mode.label}
+						</button>
 					{/each}
 				</div>
 				<button

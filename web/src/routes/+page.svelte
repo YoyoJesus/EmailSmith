@@ -280,9 +280,9 @@
 							Saved data in this browser could not be read, so EmailSmith started with default values. Editing will
 							replace the unreadable data.
 						</p>
-						<button type="button" class="secondary mt-2 text-sm" onclick={() => (clearDataOpen = true)}
-							>Delete saved data</button
-						>
+						<button type="button" class="secondary mt-2 text-sm" onclick={() => (clearDataOpen = true)}>
+							Delete saved data
+						</button>
 					</div>
 				{/if}
 				{#if storageWarning}

@@ -54,8 +54,10 @@
 						: 'text-gray-100 hover:bg-gray-500'}"
 					aria-pressed={clientMode === mode.id}
 					title={mode.hint}
-					onclick={() => (clientMode = mode.id)}>{mode.label}</button
+					onclick={() => (clientMode = mode.id)}
 				>
+					{mode.label}
+				</button>
 			{/each}
 		</div>
 		<div class="flex min-h-0 w-full flex-1 flex-col items-center overflow-auto">
@@ -97,9 +99,9 @@
 		</div>
 	{:else}
 		<div class="relative min-h-0 w-full flex-1">
-			<button type="button" class="absolute top-2 right-2 secondary text-xs" onclick={copyCode}
-				>{copied ? 'Copied' : 'Copy'}</button
-			>
+			<button type="button" class="absolute top-2 right-2 secondary text-xs" onclick={copyCode}>
+				{copied ? 'Copied' : 'Copy'}
+			</button>
 			<pre
 				class="h-full w-full overflow-auto rounded-lg bg-gray-900 p-4 pr-20 text-xs leading-relaxed whitespace-pre-wrap break-all text-gray-100"><code
 					>{code}</code
