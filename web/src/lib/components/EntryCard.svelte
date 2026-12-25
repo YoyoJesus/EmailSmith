@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { MoveDirection } from '$lib/reorder';
+	import type { MoveDirection } from '#lib/reorder.js';
 	import MoveControls from './MoveControls.svelte';
 
 	let {

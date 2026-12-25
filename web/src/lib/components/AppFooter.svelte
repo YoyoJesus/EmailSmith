@@ -3,7 +3,7 @@
 	give the panels more room; the header's More menu brings it back, so hiding moves focus to that menu button.
 -->
 <script lang="ts">
-	import { footerStore } from '$lib/footer-store';
+	import { footerStore } from '#lib/footer-store.js';
 
 	function hide() {
 		footerStore.toggle();

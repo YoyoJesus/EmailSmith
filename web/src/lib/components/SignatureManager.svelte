@@ -3,7 +3,7 @@
 	export downloads a file and import reads one locally.
 -->
 <script lang="ts">
-	import { MAX_SIGNATURE_NAME_LENGTH } from '$lib/store';
+	import { MAX_SIGNATURE_NAME_LENGTH } from '#lib/store.js';
 
 	let {
 		signatures,

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { SignatureData } from '$lib/types';
-	import { MAX_URL_LENGTH } from '$lib/signature-schema';
-	import { moveAt } from '$lib/reorder';
+	import type { SignatureData } from '#lib/types.js';
+	import { MAX_URL_LENGTH } from '#lib/signature-schema.js';
+	import { moveAt } from '#lib/reorder.js';
 	import EntryCard from '../EntryCard.svelte';
 
 	let { data = $bindable() }: { data: SignatureData } = $props();

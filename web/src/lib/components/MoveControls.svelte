@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import type { MoveDirection } from '$lib/reorder';
+	import type { MoveDirection } from '#lib/reorder.js';
 
 	let {
 		index,
