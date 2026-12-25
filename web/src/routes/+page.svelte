@@ -10,6 +10,7 @@
 		loadLibrary,
 		removeSignature,
 		saveLibrary,
+		STORAGE_KEY,
 		type SignatureLibrary,
 	} from '$lib/store';
 	import { footerStore } from '$lib/footer-store';
@@ -88,7 +89,7 @@
 		});
 	});
 
-	onMount(() => {
+	function loadSaved() {
 		let result: ReturnType<typeof loadLibrary>;
 		try {
 			result = loadLibrary(window.localStorage);
@@ -100,9 +101,26 @@
 		// Leave unreadable data in place until the person edits or deletes it.
 		loadFailed = result.status === 'unreadable';
 		skipNextPersistence = loadFailed;
+	}
+
+	onMount(() => {
+		loadSaved();
 		footerStore.loadFromStorage();
 		loaded = true;
 	});
+
+	// Each save writes every signature, so pick up changes from other tabs before this one overwrites them.
+	function onStorage(event: StorageEvent) {
+		if (event.key !== STORAGE_KEY && event.key !== null) return;
+		const activeId = library.activeId;
+		loadSaved();
+		if (library.signatures.some((s) => s.id === activeId)) {
+			library.activeId = activeId;
+			data = structuredClone($state.snapshot(activeSignature(library).data));
+		}
+		// Saving here would notify the other tab, which would save and notify this one again.
+		skipNextPersistence = true;
+	}
 
 	function selectSignature(id: string) {
 		if (!library.signatures.some((s) => s.id === id)) return;
@@ -237,6 +255,8 @@
 		{ id: 'colors', label: 'Colors', group: 'appearance' },
 	];
 </script>
+
+<svelte:window onstorage={onStorage} />
 
 <div class="min-h-screen bg-gray-100 flex flex-col lg:h-screen lg:overflow-hidden">
 	<AppHeader

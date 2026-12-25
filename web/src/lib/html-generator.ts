@@ -36,7 +36,7 @@ export function generateSignatureHtml(data: SignatureData): string {
     fonts,
     layout,
   } = data;
-  const imgSrc = data.profileImageUrl || data.profileImage;
+  const imgSrc = normalizeUrl(data.profileImageUrl) || data.profileImage;
   const hasImage = !!imgSrc;
   const hasContact = !!(email || phone || website);
   const hasSocial = socialLinks.some((s) => s.url);

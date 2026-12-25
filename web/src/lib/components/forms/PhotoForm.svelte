@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { SignatureData } from '$lib/types';
-	import { IMAGE_SIZE_LIMITS } from '$lib/signature-schema';
+	import { IMAGE_SIZE_LIMITS, MAX_URL_LENGTH } from '$lib/signature-schema';
 	import { MAX_UPLOAD_BYTES, resizeProfileImage } from '$lib/profile-image';
 
 	let { data = $bindable() }: { data: SignatureData } = $props();
@@ -77,6 +77,7 @@
 				id={`${uid}-image-url`}
 				type="url"
 				bind:value={data.profileImageUrl}
+				maxlength={MAX_URL_LENGTH}
 				placeholder="https://example.com/photo.jpg"
 				aria-describedby={`${uid}-image-url-hint`}
 			/>

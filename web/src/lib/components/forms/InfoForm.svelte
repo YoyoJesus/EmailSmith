@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { SignatureData } from '$lib/types';
+	import { MAX_URL_LENGTH } from '$lib/signature-schema';
 	import { moveAt } from '$lib/reorder';
 	import EntryCard from '../EntryCard.svelte';
 
@@ -57,7 +58,7 @@
 				<label for={`${uid}-subtitle-url`}
 					>Organization URL <span class="font-normal text-gray-400">(optional)</span></label
 				>
-				<input id={`${uid}-subtitle-url`} type="url" bind:value={data.subtitleUrl} placeholder="https://example.edu" />
+				<input id={`${uid}-subtitle-url`} type="url" bind:value={data.subtitleUrl} maxlength={MAX_URL_LENGTH} placeholder="https://example.edu" />
 			</div>
 		</div>
 	</section>
@@ -86,7 +87,7 @@
 				<div class="editor-span">
 					<label for={`${uid}-${i}-url`}>Organization URL <span class="font-normal text-gray-400">(optional)</span></label
 					>
-					<input id={`${uid}-${i}-url`} type="url" bind:value={title.url} placeholder="https://example.org" />
+					<input id={`${uid}-${i}-url`} type="url" bind:value={title.url} maxlength={MAX_URL_LENGTH} placeholder="https://example.org" />
 				</div>
 			</div>
 		</EntryCard>

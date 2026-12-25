@@ -64,6 +64,24 @@ describe.runIf(hasTypst())("generated Typst compiles", () => {
     });
   }
 
+  it("puts the name, subtitle, and each title on separate lines", () => {
+    const height = (change: Partial<SignatureData>) => {
+      const data = { ...structuredClone(defaultSignatureData), ...change };
+      const svg = compile(generateTypstCode(data));
+      return Number(/<svg[^>]* height="([\d.]+)pt"/.exec(svg)?.[1]);
+    };
+    const lead = { title: "Lead", organization: "", url: "" };
+
+    const name = height({ name: "Jane" });
+    expect(name).toBeGreaterThan(0);
+    expect(height({ name: "Jane", subtitleText: "Student" })).toBeGreaterThan(
+      name,
+    );
+    expect(height({ titles: [lead, lead] })).toBeGreaterThan(
+      height({ titles: [lead] }),
+    );
+  });
+
   it("keeps link targets unescaped", () => {
     const svg = compile(generateTypstCode(hostileData()));
     expect(svg).toContain("https://example.com//jane_doe");

@@ -44,6 +44,25 @@ describe("normalizePhone", () => {
     expect(normalizePhone("+1 555.555.0100")).toBe("+15555550100");
     expect(normalizePhone("ext")).toBe("");
   });
+
+  it("leaves out extensions", () => {
+    for (const phone of [
+      "555-555-0100 ext. 12",
+      "555-555-0100 x12",
+      "555-555-0100 #12",
+    ]) {
+      expect(normalizePhone(phone)).toBe("5555550100");
+    }
+  });
+
+  it("keeps the number after a label such as Fax", () => {
+    expect(normalizePhone("Fax: 555-555-0100")).toBe("5555550100");
+  });
+
+  it("drops the (0) trunk prefix from international numbers only", () => {
+    expect(normalizePhone("+44 (0)20 7946 0000")).toBe("+442079460000");
+    expect(normalizePhone("(0)20 7946 0000")).toBe("02079460000");
+  });
 });
 
 describe("displayUrl", () => {
@@ -63,6 +82,22 @@ describe("resolveSocialUrl", () => {
     );
     expect(resolveSocialUrl("medium", "@janedoe")).toBe(
       "https://medium.com/@janedoe",
+    );
+  });
+
+  it("expands usernames that contain dots", () => {
+    expect(resolveSocialUrl("instagram", "@jane.doe")).toBe(
+      "https://instagram.com/jane.doe",
+    );
+    expect(resolveSocialUrl("bluesky", "jane.bsky.social")).toBe(
+      "https://bsky.app/profile/jane.bsky.social",
+    );
+  });
+
+  it("keeps the platform's own domains and subdomains", () => {
+    expect(resolveSocialUrl("github", "github.com")).toBe("https://github.com");
+    expect(resolveSocialUrl("medium", "jane.medium.com")).toBe(
+      "https://jane.medium.com",
     );
   });
 

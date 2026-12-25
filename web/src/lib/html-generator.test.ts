@@ -65,6 +65,23 @@ describe("generateSignatureHtml", () => {
     expect(html).not.toContain("https://mailto:");
   });
 
+  it("normalizes the hosted photo URL", () => {
+    expect(
+      generateSignatureHtml(
+        signature({ profileImageUrl: "example.com/me.jpg" }),
+      ),
+    ).toContain('src="https://example.com/me.jpg"');
+  });
+
+  it("uses the uploaded photo when the hosted URL is blank or unsafe", () => {
+    const profileImage = "data:image/jpeg;base64,AAAA";
+    for (const profileImageUrl of [" ", "javascript:alert(1)"]) {
+      expect(
+        generateSignatureHtml(signature({ profileImage, profileImageUrl })),
+      ).toContain(`src="${profileImage}"`);
+    }
+  });
+
   it("dials only digits and a leading plus", () => {
     const html = generateSignatureHtml(
       signature({ phone: "+1 (555) 555-0100" }),

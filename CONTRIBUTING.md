@@ -62,7 +62,7 @@ npm run lint
 npm run build
 ```
 
-On Windows, `npm run lint` may flag files you did not change because of CRLF line endings in the working tree. Run `npm run format`, then commit only the files your change actually touches.
+`.gitattributes` checks files out with LF. In an older Windows clone, `npm run lint` may still flag files you did not change because of CRLF line endings. Run `npm run format`, then commit only the files your change actually touches.
 
 ## Commit messages
 

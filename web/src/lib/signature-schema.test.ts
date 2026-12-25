@@ -56,6 +56,19 @@ describe("sanitizeSignatureData", () => {
     ]);
   });
 
+  it("keeps long URLs in every link field", () => {
+    const url = `https://example.com/?sig=${"a".repeat(1500)}`;
+    const data = structuredClone(defaultSignatureData);
+    data.subtitleUrl = url;
+    data.profileImageUrl = url;
+    data.website = url;
+    data.ctaUrl = url;
+    data.titles = [{ title: "Lead", organization: "Org", url }];
+    data.socialLinks = [{ platform: "custom", url }];
+
+    expect(sanitizeSignatureData(structuredClone(data))).toEqual(data);
+  });
+
   it("only accepts raster data URLs or http(s) URLs for the photo", () => {
     const photo = (profileImage: string) =>
       sanitizeSignatureData({ profileImage }).profileImage;
