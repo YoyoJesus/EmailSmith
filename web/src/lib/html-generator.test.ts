@@ -137,4 +137,36 @@ describe("generateSignatureHtml", () => {
     stacked.layout.layout = "stacked";
     expect(dividers(stacked)).toBe(1);
   });
+
+  it("spans both columns for sign-off only in horizontal layout with a photo", () => {
+    const horizontalWithPhoto = signature({
+      name: "Jane Doe",
+      profileImageUrl: "https://example.com/photo.jpg",
+    });
+    horizontalWithPhoto.layout.layout = "horizontal";
+    horizontalWithPhoto.layout.showSignoff = true;
+    horizontalWithPhoto.layout.signoffText =
+      "Thank you for your time and consideration,";
+
+    const horizontalHtml = generateSignatureHtml(horizontalWithPhoto);
+    expect(horizontalHtml).toMatch(
+      /<tr><td colspan="2" style="[^"]*">Thank you for your time and consideration,<\/td><\/tr>/,
+    );
+    expect(horizontalHtml).not.toContain('rowspan="2"');
+
+    const horizontalNoPhoto = signature({ name: "Jane Doe" });
+    horizontalNoPhoto.layout.layout = "horizontal";
+    horizontalNoPhoto.layout.showSignoff = true;
+    horizontalNoPhoto.layout.signoffText = "Best regards,";
+    expect(generateSignatureHtml(horizontalNoPhoto)).not.toContain("colspan=");
+
+    const stackedWithPhoto = signature({
+      name: "Jane Doe",
+      profileImageUrl: "https://example.com/photo.jpg",
+    });
+    stackedWithPhoto.layout.layout = "stacked";
+    stackedWithPhoto.layout.showSignoff = true;
+    stackedWithPhoto.layout.signoffText = "Best regards,";
+    expect(generateSignatureHtml(stackedWithPhoto)).not.toContain("colspan=");
+  });
 });

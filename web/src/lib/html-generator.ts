@@ -58,12 +58,14 @@ export function generateSignatureHtml(data: SignatureData): string {
   // Build signoff
   let signoffHtml = "";
   if (layout.showSignoff && layout.signoffText) {
-    signoffHtml = `<tr><td style="font-family: ${fonts.fontFamily}; font-size: ${fonts.textSize}px; color: ${colors.textColor}; padding-bottom: 8px;">${escapeHtml(layout.signoffText)}</td></tr>`;
+    const colspanAttr =
+      layout.layout !== "stacked" && hasImage ? ' colspan="2"' : "";
+    signoffHtml = `<tr><td${colspanAttr} style="font-family: ${fonts.fontFamily}; font-size: ${fonts.textSize}px; color: ${colors.textColor}; padding-bottom: 8px;">${escapeHtml(layout.signoffText)}</td></tr>`;
   }
 
   // Build image cell
   const imageHtml = hasImage
-    ? `<td style="vertical-align: top; padding-right: 16px;" rowspan="2"><img src="${escapeHtml(imgSrc)}" width="${layout.imageSize}" height="${layout.imageSize}" style="border-radius: ${borderRadius}; display: block; object-fit: cover;" alt="Profile photo" /></td>`
+    ? `<td style="vertical-align: top; padding-right: 16px;"><img src="${escapeHtml(imgSrc)}" width="${layout.imageSize}" height="${layout.imageSize}" style="border-radius: ${borderRadius}; display: block; object-fit: cover;" alt="Profile photo" /></td>`
     : "";
 
   // Build name
