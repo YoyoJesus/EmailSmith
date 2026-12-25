@@ -40,9 +40,7 @@
 		fallback: 'Copied as HTML',
 		failed: 'Copy failed',
 	};
-	let signatureLabel = $derived(
-		copied?.action === 'signature' ? SIGNATURE_LABELS[copied.outcome] : 'Copy signature',
-	);
+	let signatureLabel = $derived(copied?.action === 'signature' ? SIGNATURE_LABELS[copied.outcome] : 'Copy signature');
 
 	let menuOpen = $state(false);
 	let menuButton = $state<HTMLButtonElement>();
@@ -156,8 +154,7 @@
 					More
 					<span class="disclosure-chevron icon-[lucide--chevron-down] h-4 w-4" aria-hidden="true"></span>
 				</button>
-				<button type="button" class="primary compact text-sm" onclick={onCopySignature}>{signatureLabel}</button
-				>
+				<button type="button" class="primary compact text-sm" onclick={onCopySignature}>{signatureLabel}</button>
 				{#if menuOpen}
 					<div
 						bind:this={menuPanel}

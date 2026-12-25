@@ -86,7 +86,13 @@
 			</div>
 			<div>
 				<label for={`${uid}-cta-url`}>Link URL</label>
-				<input id={`${uid}-cta-url`} type="url" bind:value={data.ctaUrl} maxlength={MAX_URL_LENGTH} placeholder="https://cal.example.com/you" />
+				<input
+					id={`${uid}-cta-url`}
+					type="url"
+					bind:value={data.ctaUrl}
+					maxlength={MAX_URL_LENGTH}
+					placeholder="https://cal.example.com/you"
+				/>
 			</div>
 		</div>
 	</section>
