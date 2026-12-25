@@ -188,19 +188,6 @@ export function removeSignature(
   return { ...library, activeId, signatures };
 }
 
-export function renameSignature(
-  library: SignatureLibrary,
-  id: string,
-  name: string,
-): SignatureLibrary {
-  return {
-    ...library,
-    signatures: library.signatures.map((s) =>
-      s.id === id ? { ...s, name: signatureName(name, s.name) } : s,
-    ),
-  };
-}
-
 export const EXPORT_FORMAT = "emailsmith-signature";
 
 /** Serialize one signature for download. */
