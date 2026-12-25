@@ -58,7 +58,10 @@
 	];
 </script>
 
-<section class="w-full max-w-xl rounded-lg bg-white/95 p-4 text-sm text-gray-800 shadow" aria-labelledby="install-guide">
+<section
+	class="w-full max-w-xl rounded-lg bg-white/95 p-4 text-sm text-gray-800 shadow"
+	aria-labelledby="install-guide"
+>
 	<h3 id="install-guide" class="mb-2 font-semibold text-gray-900">Add the signature to your email client</h3>
 	<div class="divide-y divide-gray-200">
 		{#each CLIENTS as client (client.name)}

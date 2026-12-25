@@ -66,13 +66,14 @@
 				{#if uploadError}<p role="alert" class="mt-1 text-xs text-red-700">{uploadError}</p>{/if}
 			</div>
 			{#if data.profileImage}
-				<button type="button" class="editor-action-danger" onclick={() => (data.profileImage = '')}
-					>Remove photo</button
+				<button type="button" class="editor-action-danger" onclick={() => (data.profileImage = '')}>Remove photo</button
 				>
 			{/if}
 		</div>
 		<div>
-			<label for={`${uid}-image-url`}>Hosted image URL <span class="font-normal text-gray-400">(recommended)</span></label>
+			<label for={`${uid}-image-url`}
+				>Hosted image URL <span class="font-normal text-gray-400">(recommended)</span></label
+			>
 			<input
 				id={`${uid}-image-url`}
 				type="url"

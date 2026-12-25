@@ -58,7 +58,13 @@
 				<label for={`${uid}-subtitle-url`}
 					>Organization URL <span class="font-normal text-gray-400">(optional)</span></label
 				>
-				<input id={`${uid}-subtitle-url`} type="url" bind:value={data.subtitleUrl} maxlength={MAX_URL_LENGTH} placeholder="https://example.edu" />
+				<input
+					id={`${uid}-subtitle-url`}
+					type="url"
+					bind:value={data.subtitleUrl}
+					maxlength={MAX_URL_LENGTH}
+					placeholder="https://example.edu"
+				/>
 			</div>
 		</div>
 	</section>
@@ -85,9 +91,16 @@
 					<input id={`${uid}-${i}-org`} type="text" bind:value={title.organization} placeholder="Example Club" />
 				</div>
 				<div class="editor-span">
-					<label for={`${uid}-${i}-url`}>Organization URL <span class="font-normal text-gray-400">(optional)</span></label
+					<label for={`${uid}-${i}-url`}
+						>Organization URL <span class="font-normal text-gray-400">(optional)</span></label
 					>
-					<input id={`${uid}-${i}-url`} type="url" bind:value={title.url} maxlength={MAX_URL_LENGTH} placeholder="https://example.org" />
+					<input
+						id={`${uid}-${i}-url`}
+						type="url"
+						bind:value={title.url}
+						maxlength={MAX_URL_LENGTH}
+						placeholder="https://example.org"
+					/>
 				</div>
 			</div>
 		</EntryCard>

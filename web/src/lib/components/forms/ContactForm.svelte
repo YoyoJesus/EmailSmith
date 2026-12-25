@@ -23,7 +23,13 @@
 			</div>
 			<div class="editor-span">
 				<label for={`${uid}-website`}>Website</label>
-				<input id={`${uid}-website`} type="url" bind:value={data.website} maxlength={MAX_URL_LENGTH} placeholder="example.com" />
+				<input
+					id={`${uid}-website`}
+					type="url"
+					bind:value={data.website}
+					maxlength={MAX_URL_LENGTH}
+					placeholder="example.com"
+				/>
 			</div>
 		</div>
 	</section>
