@@ -47,8 +47,10 @@
 		class="tab text-sm {activeTab === tab.id
 			? 'bg-white text-blue-700 shadow-sm ring-1 ring-blue-200'
 			: 'text-gray-600 hover:bg-gray-200 hover:text-gray-900'}"
-		onclick={() => (activeTab = tab.id)}>{tab.label}</button
+		onclick={() => (activeTab = tab.id)}
 	>
+		{tab.label}
+	</button>
 {/snippet}
 
 <div
