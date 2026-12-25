@@ -23,6 +23,7 @@ export const FONT_SIZE_LIMITS: Record<
 };
 export const IMAGE_SIZE_LIMITS = { min: 40, max: 150 };
 export const MAX_TEXT_LENGTH = 500;
+export const MAX_URL_LENGTH = 2048;
 export const MAX_LIST_LENGTH = 50;
 
 type UnknownRecord = Record<string, unknown>;
@@ -31,8 +32,12 @@ function isRecord(value: unknown): value is UnknownRecord {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function text(value: unknown, fallback: string): string {
-  return typeof value === "string" ? value.slice(0, MAX_TEXT_LENGTH) : fallback;
+function text(
+  value: unknown,
+  fallback: string,
+  maxLength = MAX_TEXT_LENGTH,
+): string {
+  return typeof value === "string" ? value.slice(0, maxLength) : fallback;
 }
 
 function oneOf<T extends string>(
@@ -64,7 +69,8 @@ function imageSource(value: unknown): string {
   if (typeof value !== "string") return "";
   if (/^data:image\/(png|jpeg|gif|webp);base64,[a-z0-9+/=]+$/i.test(value))
     return value;
-  if (/^https?:\/\/\S+$/i.test(value) && value.length <= 2048) return value;
+  if (/^https?:\/\/\S+$/i.test(value) && value.length <= MAX_URL_LENGTH)
+    return value;
   return "";
 }
 
@@ -80,7 +86,7 @@ function titles(value: unknown): TitleEntry[] {
     .map((t) => ({
       title: text(t.title, ""),
       organization: text(t.organization, ""),
-      url: text(t.url, ""),
+      url: text(t.url, "", MAX_URL_LENGTH),
     }));
 }
 
@@ -91,7 +97,7 @@ function socialLinks(value: unknown): SocialLink[] {
     .slice(0, MAX_LIST_LENGTH)
     .map((s) => ({
       platform: oneOf<SocialPlatform>(s.platform, PLATFORMS, "custom"),
-      url: text(s.url, ""),
+      url: text(s.url, "", MAX_URL_LENGTH),
     }));
 }
 
@@ -164,16 +170,20 @@ export function sanitizeSignatureData(input: unknown): SignatureData {
       source.subtitleOrganization,
       d.subtitleOrganization,
     ),
-    subtitleUrl: text(source.subtitleUrl, d.subtitleUrl),
+    subtitleUrl: text(source.subtitleUrl, d.subtitleUrl, MAX_URL_LENGTH),
     profileImage: imageSource(source.profileImage),
-    profileImageUrl: text(source.profileImageUrl, d.profileImageUrl),
+    profileImageUrl: text(
+      source.profileImageUrl,
+      d.profileImageUrl,
+      MAX_URL_LENGTH,
+    ),
     titles: titles(source.titles),
     email: text(source.email, d.email),
     phone: text(source.phone, d.phone),
-    website: text(source.website, d.website),
+    website: text(source.website, d.website, MAX_URL_LENGTH),
     socialLinks: socialLinks(source.socialLinks),
     ctaText: text(source.ctaText, d.ctaText),
-    ctaUrl: text(source.ctaUrl, d.ctaUrl),
+    ctaUrl: text(source.ctaUrl, d.ctaUrl, MAX_URL_LENGTH),
     colors: colors(source.colors),
     fonts: fonts(source.fonts),
     layout: layout(source.layout),

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { socialPlatforms, type SignatureData, type SocialPlatform } from '$lib/types';
+	import { MAX_URL_LENGTH } from '$lib/signature-schema';
 	import { getSocialIcon } from '$lib/social-icons';
 	import { resolveSocialUrl } from '$lib/links';
 	import { moveAt } from '$lib/reorder';
@@ -54,6 +55,7 @@
 							autocomplete="off"
 							spellcheck="false"
 							bind:value={link.url}
+							maxlength={MAX_URL_LENGTH}
 							placeholder={link.platform === 'custom' ? 'https://example.com' : 'janedoe or https://...'}
 							aria-describedby={`${uid}-${i}-resolved`}
 						/>
@@ -84,7 +86,7 @@
 			</div>
 			<div>
 				<label for={`${uid}-cta-url`}>Link URL</label>
-				<input id={`${uid}-cta-url`} type="url" bind:value={data.ctaUrl} placeholder="https://cal.example.com/you" />
+				<input id={`${uid}-cta-url`} type="url" bind:value={data.ctaUrl} maxlength={MAX_URL_LENGTH} placeholder="https://cal.example.com/you" />
 			</div>
 		</div>
 	</section>
