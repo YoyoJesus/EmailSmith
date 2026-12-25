@@ -20,12 +20,19 @@ export function normalizeUrl(raw: string): string {
   return `https://${value}`;
 }
 
-/** Keep only digits and a leading + so tel: links dial reliably. */
+/**
+ * Keep only digits and a leading + so tel: links dial reliably. Extensions are dropped, and so is the "(0)" that is
+ * only dialed within the country.
+ */
 export function normalizePhone(raw: string): string {
-  const trimmed = raw.trim();
-  const digits = trimmed.replace(/\D/g, "");
+  const number = raw.trim().replace(/(\d\D*?)(?:ext|x|#).*/i, "$1");
+  const international = number.startsWith("+");
+  const digits = (international ? number.replace("(0)", "") : number).replace(
+    /\D/g,
+    "",
+  );
   if (!digits) return "";
-  return trimmed.startsWith("+") ? `+${digits}` : digits;
+  return international ? `+${digits}` : digits;
 }
 
 /** Strip the scheme for display, matching how links are shown in the signature. */
@@ -48,8 +55,12 @@ export function resolveSocialUrl(
     return `https://${mastodon[2]}/@${mastodon[1]}`;
   }
   const prefix = getSocialUrlPrefix(platform);
-  const isHandle = /^@?[\w.-]+$/.test(value) && !/\.[a-z]{2,}$/i.test(value);
-  if (prefix && isHandle) {
+  // Usernames may contain dots, so only the platform's own domains (such as jane.medium.com) count as addresses.
+  const isHandle =
+    prefix &&
+    /^@?[\w.-]+$/.test(value) &&
+    !`.${value.toLowerCase()}`.endsWith(`.${new URL(prefix).hostname}`);
+  if (isHandle) {
     return `${prefix}${encodeURIComponent(value.replace(/^@/, ""))}`;
   }
   return normalizeUrl(value);
