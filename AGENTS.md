@@ -5,7 +5,7 @@
 Copy the literal forms in this section. Do not paraphrase them.
 
 - Run `npm test`, `npm run check`, `npm run lint`, and `npm run build` from `web/`. Every one must pass before you push.
-- If `npm run lint` flags files you did not touch, that is a CRLF working-tree artifact on Windows, not a repository baseline to disclose and move past. Run `npm run format`, then commit only the files your change actually touches.
+- `.gitattributes` checks files out with LF. If `npm run lint` flags files you did not touch, your clone predates that rule and still has CRLF files, which is not a repository baseline to disclose and move past. Run `npm run format`, then commit only the files your change actually touches.
 - Open the pull request from a branch. Never push to `main`.
 
 Every commit message is exactly one line, with no body and no footer:
