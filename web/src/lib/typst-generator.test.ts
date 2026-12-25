@@ -50,6 +50,13 @@ describe("generateTypstCode", () => {
     expect(generateTypstCode(defaultSignatureData)).not.toContain("NOTE");
   });
 
+  it("ignores a blank hosted photo URL", () => {
+    const data = structuredClone(defaultSignatureData);
+    data.profileImageUrl = " ";
+
+    expect(generateTypstCode(data)).not.toContain("photo.jpg");
+  });
+
   it("matches the HTML dividers and labels social links", () => {
     const data = structuredClone(defaultSignatureData);
     data.name = "Jane Doe";
