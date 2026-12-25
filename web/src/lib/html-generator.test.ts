@@ -91,6 +91,13 @@ describe("generateSignatureHtml", () => {
     expect(html).toContain(">+1 (555) 555-0100</a>");
   });
 
+  it("omits the padded social row when no link resolves", () => {
+    const data = signature({ name: "Example" });
+    const expected = generateSignatureHtml(data);
+    data.socialLinks = [{ platform: "github", url: "   " }];
+    expect(generateSignatureHtml(data)).toBe(expected);
+  });
+
   it("labels social icons and expands usernames", () => {
     const html = generateSignatureHtml(
       signature({

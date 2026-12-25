@@ -39,7 +39,6 @@ export function generateSignatureHtml(data: SignatureData): string {
   const imgSrc = normalizeUrl(data.profileImageUrl) || data.profileImage;
   const hasImage = !!imgSrc;
   const hasContact = !!(email || phone || website);
-  const hasSocial = socialLinks.some((s) => s.url);
   const hasTitles = titles.some((t) => t.title || t.organization);
   const hasHeader = !!(name || subtitleText || subtitleOrganization);
 
@@ -146,17 +145,17 @@ export function generateSignatureHtml(data: SignatureData): string {
       : "";
 
   // Build social links
-  const socialHtml = hasSocial
-    ? `<tr><td style="padding-top: 4px;">${socialLinks
-        .filter((s) => s.url)
-        .map((s) => {
-          const href = resolveSocialUrl(s.platform, s.url);
-          if (!href) return "";
-          const iconUri = getSocialIconDataUri(s.platform, 18);
-          const label = escapeHtml(getSocialLabel(s.platform));
-          return `<a target="_blank" href="${escapeHtml(href)}" title="${label}" style="display: inline-block; margin-right: 6px; text-decoration: none;"><img src="${iconUri}" width="18" height="18" alt="${label}" style="display: inline-block; vertical-align: middle;" /></a>`;
-        })
-        .join("")}</td></tr>`
+  const icons = socialLinks
+    .map((s) => {
+      const href = resolveSocialUrl(s.platform, s.url);
+      if (!href) return "";
+      const iconUri = getSocialIconDataUri(s.platform, 18);
+      const label = escapeHtml(getSocialLabel(s.platform));
+      return `<a target="_blank" href="${escapeHtml(href)}" title="${label}" style="display: inline-block; margin-right: 6px; text-decoration: none;"><img src="${iconUri}" width="18" height="18" alt="${label}" style="display: inline-block; vertical-align: middle;" /></a>`;
+    })
+    .join("");
+  const socialHtml = icons
+    ? `<tr><td style="padding-top: 4px;">${icons}</td></tr>`
     : "";
 
   // Build CTA / action link
