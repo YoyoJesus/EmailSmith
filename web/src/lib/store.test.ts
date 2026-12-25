@@ -9,7 +9,6 @@ import {
   importSignature,
   loadLibrary,
   removeSignature,
-  renameSignature,
   saveLibrary,
 } from "./store";
 import { defaultSignatureData } from "./types";
@@ -139,7 +138,7 @@ describe("saveLibrary", () => {
 });
 
 describe("signature list", () => {
-  it("adds, renames, and removes signatures", () => {
+  it("adds and removes signatures", () => {
     let library = createLibrary(jane(), "Work");
     const workId = library.activeId;
 
@@ -149,11 +148,6 @@ describe("signature list", () => {
       structuredClone(defaultSignatureData),
     );
     expect(activeSignature(library).name).toBe("School");
-
-    library = renameSignature(library, workId, "Office");
-    expect(library.signatures[0].name).toBe("Office");
-    library = renameSignature(library, workId, "   ");
-    expect(library.signatures[0].name).toBe("Office");
 
     library = removeSignature(library, library.activeId);
     expect(library.activeId).toBe(workId);

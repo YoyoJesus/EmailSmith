@@ -39,7 +39,6 @@ export function generateSignatureHtml(data: SignatureData): string {
   const imgSrc = normalizeUrl(data.profileImageUrl) || data.profileImage;
   const hasImage = !!imgSrc;
   const hasContact = !!(email || phone || website);
-  const hasSocial = socialLinks.some((s) => s.url);
   const hasTitles = titles.some((t) => t.title || t.organization);
   const hasHeader = !!(name || subtitleText || subtitleOrganization);
 
@@ -58,12 +57,14 @@ export function generateSignatureHtml(data: SignatureData): string {
   // Build signoff
   let signoffHtml = "";
   if (layout.showSignoff && layout.signoffText) {
-    signoffHtml = `<tr><td style="font-family: ${fonts.fontFamily}; font-size: ${fonts.textSize}px; color: ${colors.textColor}; padding-bottom: 8px;">${escapeHtml(layout.signoffText)}</td></tr>`;
+    const colspanAttr =
+      layout.layout !== "stacked" && hasImage ? ' colspan="2"' : "";
+    signoffHtml = `<tr><td${colspanAttr} style="font-family: ${fonts.fontFamily}; font-size: ${fonts.textSize}px; color: ${colors.textColor}; padding-bottom: 8px;">${escapeHtml(layout.signoffText)}</td></tr>`;
   }
 
   // Build image cell
   const imageHtml = hasImage
-    ? `<td style="vertical-align: top; padding-right: 16px;" rowspan="2"><img src="${escapeHtml(imgSrc)}" width="${layout.imageSize}" height="${layout.imageSize}" style="border-radius: ${borderRadius}; display: block; object-fit: cover;" alt="Profile photo" /></td>`
+    ? `<td style="vertical-align: top; padding-right: 16px;"><img src="${escapeHtml(imgSrc)}" width="${layout.imageSize}" height="${layout.imageSize}" style="border-radius: ${borderRadius}; display: block; object-fit: cover;" alt="Profile photo" /></td>`
     : "";
 
   // Build name
@@ -146,17 +147,17 @@ export function generateSignatureHtml(data: SignatureData): string {
       : "";
 
   // Build social links
-  const socialHtml = hasSocial
-    ? `<tr><td style="padding-top: 4px;">${socialLinks
-        .filter((s) => s.url)
-        .map((s) => {
-          const href = resolveSocialUrl(s.platform, s.url);
-          if (!href) return "";
-          const iconUri = getSocialIconDataUri(s.platform, 18);
-          const label = escapeHtml(getSocialLabel(s.platform));
-          return `<a target="_blank" href="${escapeHtml(href)}" title="${label}" style="display: inline-block; margin-right: 6px; text-decoration: none;"><img src="${iconUri}" width="18" height="18" alt="${label}" style="display: inline-block; vertical-align: middle;" /></a>`;
-        })
-        .join("")}</td></tr>`
+  const icons = socialLinks
+    .map((s) => {
+      const href = resolveSocialUrl(s.platform, s.url);
+      if (!href) return "";
+      const iconUri = getSocialIconDataUri(s.platform, 18);
+      const label = escapeHtml(getSocialLabel(s.platform));
+      return `<a target="_blank" href="${escapeHtml(href)}" title="${label}" style="display: inline-block; margin-right: 6px; text-decoration: none;"><img src="${iconUri}" width="18" height="18" alt="${label}" style="display: inline-block; vertical-align: middle;" /></a>`;
+    })
+    .join("");
+  const socialHtml = icons
+    ? `<tr><td style="padding-top: 4px;">${icons}</td></tr>`
     : "";
 
   // Build CTA / action link

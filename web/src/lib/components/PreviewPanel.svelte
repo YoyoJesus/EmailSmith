@@ -41,7 +41,11 @@
 	</h2>
 
 	{#if viewMode === 'preview'}
-		<div class="mb-3 flex flex-wrap justify-center rounded-md bg-gray-600 p-0.5" role="group" aria-label="Simulate email client">
+		<div
+			class="mb-3 flex flex-wrap justify-center rounded-md bg-gray-600 p-0.5"
+			role="group"
+			aria-label="Simulate email client"
+		>
 			{#each CLIENT_MODES as mode (mode.id)}
 				<button
 					type="button"
@@ -57,14 +61,18 @@
 		<div class="flex min-h-0 w-full flex-1 flex-col items-center overflow-auto">
 			<div class="my-auto flex w-full flex-col items-center py-2">
 				<div
-					class="max-w-full overflow-auto rounded-lg p-6 shadow-lg {clientMode === 'dark' ? 'bg-[#1f1f1f]' : 'bg-white'}"
+					class="max-w-full overflow-auto rounded-lg p-6 shadow-lg {clientMode === 'dark'
+						? 'bg-[#1f1f1f]'
+						: 'bg-white'}"
 				>
 					<div class="signature-preview" class:dark-sim={clientMode === 'dark'}>
 						{@html previewHtml}
 					</div>
 				</div>
 				<p class="mt-3 text-center text-xs text-gray-200" aria-live="polite">
-					{clientMode === 'browser' ? 'Live preview. Email clients may render small differences.' : `Approximation: ${modeHint}.`}
+					{clientMode === 'browser'
+						? 'Live preview. Email clients may render small differences.'
+						: `Approximation: ${modeHint}.`}
 				</p>
 				{#if warnings.length > 0}
 					<section

@@ -73,9 +73,7 @@
 			aria-label={`Delete ${activeName || 'signature'}`}>Delete</button
 		>
 		<span class="flex-1"></span>
-		<button type="button" class="secondary action" onclick={() => fileInput?.click()} disabled={!canAdd}
-			>Import</button
-		>
+		<button type="button" class="secondary action" onclick={() => fileInput?.click()} disabled={!canAdd}>Import</button>
 		<button type="button" class="secondary action" onclick={onExport}>Export</button>
 		<input
 			bind:this={fileInput}
