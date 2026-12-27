@@ -91,3 +91,26 @@ describe("changes from another tab", () => {
     }
   });
 });
+
+describe("typing before saved data loads", () => {
+  function remountAndType(value: string) {
+    unmount(page);
+    page = mount(Page, { target: document.body });
+    type(value);
+  }
+
+  it("keeps and saves the text on a first visit", () => {
+    localStorage.clear();
+    remountAndType("Early");
+
+    expect(nameInput().value).toBe("Early");
+    expect(savedNames()).toEqual(["Early"]);
+  });
+
+  it("does not replace existing saved data", () => {
+    remountAndType("Early");
+
+    expect(nameInput().value).toBe("Work");
+    expect(savedNames()).toEqual(["Work"]);
+  });
+});

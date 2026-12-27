@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { ViewMode } from './AppHeader.svelte';
 	import { CLIENT_MODES, simulateClient, type ClientMode, type CompatibilityWarning } from '#lib/email-compat.js';
 	import InstallGuide from './InstallGuide.svelte';
@@ -17,6 +18,7 @@
 		onCopy: (action: 'html' | 'typst') => Promise<boolean>;
 	} = $props();
 
+	let mounted = $state(false);
 	let copied = $state(false);
 	let copiedTimer: ReturnType<typeof setTimeout> | undefined;
 	let code = $derived(viewMode === 'html' ? signatureHtml : typstCode);
@@ -24,6 +26,10 @@
 	let clientMode: ClientMode = $state('browser');
 	let previewHtml = $derived(simulateClient(signatureHtml, clientMode));
 	let modeHint = $derived(CLIENT_MODES.find((mode) => mode.id === clientMode)?.hint ?? '');
+
+	onMount(() => {
+		mounted = true;
+	});
 
 	async function copyCode() {
 		if (!(await onCopy(viewMode === 'html' ? 'html' : 'typst'))) return;
@@ -68,7 +74,10 @@
 						: 'bg-white'}"
 				>
 					<div class="signature-preview" class:dark-sim={clientMode === 'dark'}>
-						{@html previewHtml}
+						<!-- Hydration keeps the prerendered HTML even if text was typed first, so render it again once mounted. -->
+						{#key mounted}
+							{@html previewHtml}
+						{/key}
 					</div>
 				</div>
 				<p class="mt-3 text-center text-xs text-gray-200" aria-live="polite">
