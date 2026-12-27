@@ -41,7 +41,7 @@ export function displayUrl(raw: string): string {
 }
 
 /**
- * Accept a username or a full URL for a social profile.
+ * Accept a username, a short LinkedIn or Reddit profile path, or a full URL.
  * "janedoe" becomes the platform profile URL; Mastodon handles like "@jane@example.social" resolve to the instance.
  */
 export function resolveSocialUrl(
@@ -55,13 +55,18 @@ export function resolveSocialUrl(
     return `https://${mastodon[2]}/@${mastodon[1]}`;
   }
   const prefix = getSocialUrlPrefix(platform);
+  // The platform prefix already includes the profile path.
+  let handle = value;
+  if (platform === "linkedin") handle = value.replace(/^\/?in\//, "");
+  if (platform === "reddit") handle = value.replace(/^\/?u\//, "");
+
   // Usernames may contain dots, so only the platform's own domains (such as jane.medium.com) count as addresses.
   const isHandle =
     prefix &&
-    /^@?[\w.-]+$/.test(value) &&
-    !`.${value.toLowerCase()}`.endsWith(`.${new URL(prefix).hostname}`);
+    /^@?[\w.-]+$/.test(handle) &&
+    !`.${handle.toLowerCase()}`.endsWith(`.${new URL(prefix).hostname}`);
   if (isHandle) {
-    return `${prefix}${encodeURIComponent(value.replace(/^@/, ""))}`;
+    return `${prefix}${encodeURIComponent(handle.replace(/^@/, ""))}`;
   }
   return normalizeUrl(value);
 }

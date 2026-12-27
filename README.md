@@ -15,7 +15,7 @@ EmailSmith is a browser-based email signature designer with a live preview and e
 - Follow short install steps for Gmail, Outlook, Apple Mail, and Thunderbird.
 - Keep several named signatures (for example work and school) and switch between them.
 - Export a signature as a JSON file and import it in another browser or share it as a team template.
-- Enter social profiles as a username or a full URL.
+- Enter social profiles as a username or a full URL. LinkedIn and Reddit also accept short paths like `in/janedoe` and `u/janedoe`, with or without a leading slash.
 - Keep work between visits using browser storage, and delete it from the More menu when you are done.
 
 ## Privacy and storage
