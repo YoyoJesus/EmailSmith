@@ -8,6 +8,8 @@ export default defineConfig({
     sveltekit({
       preprocess: vitePreprocess(),
       adapter: adapter(),
+      // Bytes. Large enough to inline all CSS, so the prerendered page paints without waiting for a second request.
+      inlineStyleThreshold: 50_000,
       // Prerendered pages receive this policy as a <meta> tag with hashes for SvelteKit's inline bootstrap script.
       // frame-ancestors is ignored in <meta>, so vercel.json sends it as a header.
       csp: {

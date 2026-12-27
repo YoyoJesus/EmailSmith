@@ -89,13 +89,14 @@
 		});
 	});
 
-	function loadSaved() {
+	function loadSaved(keepWhenEmpty = false) {
 		let result: ReturnType<typeof loadLibrary>;
 		try {
 			result = loadLibrary(window.localStorage);
 		} catch {
 			result = { library: createLibrary(), status: 'unreadable' };
 		}
+		if (keepWhenEmpty && result.status === 'empty') return;
 		library = result.library;
 		data = structuredClone(activeSignature(result.library).data);
 		// Leave unreadable data in place until the person edits or deletes it.
@@ -104,7 +105,8 @@
 	}
 
 	onMount(() => {
-		loadSaved();
+		// The prerendered form accepts typing before this runs, so a first visit keeps what was typed.
+		loadSaved(true);
 		footerStore.loadFromStorage();
 		loaded = true;
 	});

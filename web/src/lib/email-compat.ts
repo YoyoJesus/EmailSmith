@@ -28,13 +28,10 @@ const OUTLOOK_UNSUPPORTED = /^\s*(border-radius|object-fit)\s*:/i;
  * Approximate a client's constraints on the generated HTML for preview. Dark mode is applied with CSS by the
  * preview, so the markup is unchanged for it.
  */
-export function simulateClient(
-  html: string,
-  mode: ClientMode,
-  parser: DOMParser = new DOMParser(),
-): string {
+export function simulateClient(html: string, mode: ClientMode): string {
+  // Return before touching DOMParser, which does not exist while the page is prerendered.
   if (mode === "browser" || mode === "dark") return html;
-  const doc = parser.parseFromString(
+  const doc = new DOMParser().parseFromString(
     `<!DOCTYPE html><body>${html}</body>`,
     "text/html",
   );
