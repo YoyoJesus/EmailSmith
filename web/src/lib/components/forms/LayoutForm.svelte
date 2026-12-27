@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { defaultSignatureData, type SignatureData } from '#lib/types.js';
+	import { MAX_TEXT_LENGTH } from '#lib/signature-schema.js';
 
 	let { data = $bindable() }: { data: SignatureData } = $props();
 	const uid = $props.id();
@@ -80,6 +81,7 @@
 						id={`${uid}-signoff`}
 						type="text"
 						bind:value={data.layout.signoffText}
+						maxlength={MAX_TEXT_LENGTH}
 						placeholder="Best regards,"
 						class="mt-1"
 					/>

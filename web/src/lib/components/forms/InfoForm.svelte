@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { SignatureData } from '#lib/types.js';
-	import { MAX_URL_LENGTH } from '#lib/signature-schema.js';
+	import { MAX_LIST_LENGTH, MAX_TEXT_LENGTH, MAX_URL_LENGTH } from '#lib/signature-schema.js';
 	import { moveAt } from '#lib/reorder.js';
 	import EntryCard from '../EntryCard.svelte';
 
@@ -8,6 +8,7 @@
 	const uid = $props.id();
 
 	function addTitle() {
+		if (data.titles.length >= MAX_LIST_LENGTH) return;
 		data.titles = [...data.titles, { title: '', organization: '', url: '' }];
 	}
 
@@ -25,11 +26,23 @@
 		<div class="editor-grid">
 			<div>
 				<label for={`${uid}-name`}>Full Name</label>
-				<input id={`${uid}-name`} type="text" bind:value={data.name} placeholder="Jane Doe" />
+				<input
+					id={`${uid}-name`}
+					type="text"
+					bind:value={data.name}
+					maxlength={MAX_TEXT_LENGTH}
+					placeholder="Jane Doe"
+				/>
 			</div>
 			<div>
 				<label for={`${uid}-pronouns`}>Pronouns <span class="font-normal text-gray-400">(optional)</span></label>
-				<input id={`${uid}-pronouns`} type="text" bind:value={data.pronouns} placeholder="she/her" />
+				<input
+					id={`${uid}-pronouns`}
+					type="text"
+					bind:value={data.pronouns}
+					maxlength={MAX_TEXT_LENGTH}
+					placeholder="she/her"
+				/>
 			</div>
 		</div>
 	</section>
@@ -42,6 +55,7 @@
 					id={`${uid}-subtitle-text`}
 					type="text"
 					bind:value={data.subtitleText}
+					maxlength={MAX_TEXT_LENGTH}
 					placeholder="Computer Science Student"
 				/>
 			</div>
@@ -51,6 +65,7 @@
 					id={`${uid}-subtitle-org`}
 					type="text"
 					bind:value={data.subtitleOrganization}
+					maxlength={MAX_TEXT_LENGTH}
 					placeholder="Example University"
 				/>
 			</div>
@@ -71,7 +86,14 @@
 
 	<div class="editor-heading">
 		<h2>Titles and Roles</h2>
-		<button type="button" class="primary editor-add" onclick={addTitle}>+ Add title</button>
+		<button
+			type="button"
+			class="primary editor-add"
+			onclick={addTitle}
+			disabled={data.titles.length >= MAX_LIST_LENGTH}
+		>
+			+ Add title
+		</button>
 	</div>
 	{#each data.titles as title, i (title)}
 		<EntryCard
@@ -84,11 +106,23 @@
 			<div class="editor-grid">
 				<div>
 					<label for={`${uid}-${i}-title`}>Title or role</label>
-					<input id={`${uid}-${i}-title`} type="text" bind:value={title.title} placeholder="President" />
+					<input
+						id={`${uid}-${i}-title`}
+						type="text"
+						bind:value={title.title}
+						maxlength={MAX_TEXT_LENGTH}
+						placeholder="President"
+					/>
 				</div>
 				<div>
 					<label for={`${uid}-${i}-org`}>Organization</label>
-					<input id={`${uid}-${i}-org`} type="text" bind:value={title.organization} placeholder="Example Club" />
+					<input
+						id={`${uid}-${i}-org`}
+						type="text"
+						bind:value={title.organization}
+						maxlength={MAX_TEXT_LENGTH}
+						placeholder="Example Club"
+					/>
 				</div>
 				<div class="editor-span">
 					<label for={`${uid}-${i}-url`}>

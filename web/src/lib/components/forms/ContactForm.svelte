@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { SignatureData } from '#lib/types.js';
-	import { MAX_URL_LENGTH } from '#lib/signature-schema.js';
+	import { MAX_TEXT_LENGTH, MAX_URL_LENGTH } from '#lib/signature-schema.js';
 
 	let { data = $bindable() }: { data: SignatureData } = $props();
 	const uid = $props.id();
@@ -15,11 +15,23 @@
 		<div class="editor-grid">
 			<div>
 				<label for={`${uid}-email`}>Email</label>
-				<input id={`${uid}-email`} type="email" bind:value={data.email} placeholder="jane@example.com" />
+				<input
+					id={`${uid}-email`}
+					type="email"
+					bind:value={data.email}
+					maxlength={MAX_TEXT_LENGTH}
+					placeholder="jane@example.com"
+				/>
 			</div>
 			<div>
 				<label for={`${uid}-phone`}>Phone</label>
-				<input id={`${uid}-phone`} type="tel" bind:value={data.phone} placeholder="(555) 555-0100" />
+				<input
+					id={`${uid}-phone`}
+					type="tel"
+					bind:value={data.phone}
+					maxlength={MAX_TEXT_LENGTH}
+					placeholder="(555) 555-0100"
+				/>
 			</div>
 			<div class="editor-span">
 				<label for={`${uid}-website`}>Website</label>

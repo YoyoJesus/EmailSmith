@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { socialPlatforms, type SignatureData, type SocialPlatform } from '#lib/types.js';
-	import { MAX_URL_LENGTH } from '#lib/signature-schema.js';
+	import { MAX_LIST_LENGTH, MAX_TEXT_LENGTH, MAX_URL_LENGTH } from '#lib/signature-schema.js';
 	import { getSocialIcon } from '#lib/social-icons.js';
 	import { resolveSocialUrl } from '#lib/links.js';
 	import { moveAt } from '#lib/reorder.js';
@@ -10,6 +10,7 @@
 	const uid = $props.id();
 
 	function addSocialLink() {
+		if (data.socialLinks.length >= MAX_LIST_LENGTH) return;
 		data.socialLinks = [...data.socialLinks, { platform: 'linkedin' as SocialPlatform, url: '' }];
 	}
 
@@ -21,7 +22,14 @@
 <div class="editor-form">
 	<div class="editor-heading">
 		<h2>Social Links</h2>
-		<button type="button" class="primary editor-add" onclick={addSocialLink}>+ Add link</button>
+		<button
+			type="button"
+			class="primary editor-add"
+			onclick={addSocialLink}
+			disabled={data.socialLinks.length >= MAX_LIST_LENGTH}
+		>
+			+ Add link
+		</button>
 	</div>
 	{#each data.socialLinks as link, i (link)}
 		{@const platformLabel = socialPlatforms.find((sp) => sp.value === link.platform)?.label ?? 'link'}
@@ -82,7 +90,13 @@
 		<div class="editor-grid">
 			<div>
 				<label for={`${uid}-cta-text`}>Link text</label>
-				<input id={`${uid}-cta-text`} type="text" bind:value={data.ctaText} placeholder="Book a meeting" />
+				<input
+					id={`${uid}-cta-text`}
+					type="text"
+					bind:value={data.ctaText}
+					maxlength={MAX_TEXT_LENGTH}
+					placeholder="Book a meeting"
+				/>
 			</div>
 			<div>
 				<label for={`${uid}-cta-url`}>Link URL</label>
