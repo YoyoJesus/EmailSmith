@@ -7,6 +7,7 @@ EmailSmith is a browser-based email signature designer with a live preview and e
 ## Features
 
 - Build horizontal or stacked signatures with contact details, roles, social links, and an optional call to action.
+- Remove titles and social links with the keyboard. Focus moves to the next Remove button, the previous one at the end of the list, or the Add button when the list is empty.
 - Customize fonts, colors, dividers, image shape, and sizing.
 - Copy a rich signature for pasting into compatible email clients.
 - Copy portable HTML or Typst source for further editing.
