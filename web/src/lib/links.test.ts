@@ -85,6 +85,27 @@ describe("resolveSocialUrl", () => {
     );
   });
 
+  it.each([
+    ["linkedin", "in/janedoe", "https://linkedin.com/in/janedoe"],
+    ["linkedin", "/in/janedoe", "https://linkedin.com/in/janedoe"],
+    ["reddit", "u/janedoe", "https://reddit.com/u/janedoe"],
+    ["reddit", "/u/janedoe", "https://reddit.com/u/janedoe"],
+  ] as const)("expands the %s profile path %s", (platform, path, expected) => {
+    expect(resolveSocialUrl(platform, path)).toBe(expected);
+  });
+
+  it("preserves LinkedIn and Reddit URLs and still expands handles", () => {
+    expect(resolveSocialUrl("linkedin", "linkedin.com/in/jane-doe")).toBe(
+      "https://linkedin.com/in/jane-doe",
+    );
+    expect(resolveSocialUrl("reddit", "@jane_doe")).toBe(
+      "https://reddit.com/u/jane_doe",
+    );
+    expect(resolveSocialUrl("reddit", "https://reddit.com/u/jane_doe")).toBe(
+      "https://reddit.com/u/jane_doe",
+    );
+  });
+
   it("expands usernames that contain dots", () => {
     expect(resolveSocialUrl("instagram", "@jane.doe")).toBe(
       "https://instagram.com/jane.doe",
@@ -121,5 +142,7 @@ describe("resolveSocialUrl", () => {
 
   it("rejects unsafe schemes", () => {
     expect(resolveSocialUrl("github", "javascript:alert(1)")).toBe("");
+    expect(resolveSocialUrl("linkedin", "javascript:alert(1)")).toBe("");
+    expect(resolveSocialUrl("reddit", "data:text/plain,janedoe")).toBe("");
   });
 });
