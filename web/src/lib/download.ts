@@ -1,14 +1,23 @@
 export type DownloadKind = "html" | "typst" | "png";
 
+const graphemeSegmenter = new Intl.Segmenter(undefined, {
+  granularity: "grapheme",
+});
+
 /** Turn a signature name into a safe file name stem. */
 export function fileStem(name: string): string {
-  return (
-    name
-      .normalize("NFKD")
-      .replace(/[^\w.-]+/g, "-")
-      .replace(/^[-.]+|[-.]+$/g, "")
-      .slice(0, 60) || "signature"
-  );
+  const cleaned = name
+    .normalize("NFC")
+    .replace(/[^\p{L}\p{M}\p{N}_.-]+/gu, "-")
+    .replace(/([-._])\p{M}+/gu, "$1")
+    .replace(/^[\p{M}.-]+|[-.]+$/gu, "");
+  const shortened = Array.from(
+    graphemeSegmenter.segment(cleaned),
+    (part) => part.segment,
+  )
+    .slice(0, 60)
+    .join("");
+  return shortened.replace(/[-.]+$/u, "") || "signature";
 }
 
 /** A standalone HTML document for clients such as Thunderbird that attach a signature from a file. */
