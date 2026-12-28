@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { tick, type Snippet } from 'svelte';
 	import type { MoveDirection } from '#lib/reorder.js';
 	import MoveControls from './MoveControls.svelte';
 
@@ -18,6 +18,20 @@
 		onRemove: () => void;
 		children: Snippet;
 	} = $props();
+
+	async function remove(event: MouseEvent & { currentTarget: HTMLButtonElement }) {
+		const form = event.currentTarget.closest('.editor-form');
+		const removedIndex = index;
+		onRemove();
+		await tick();
+
+		const buttons = form?.querySelectorAll<HTMLButtonElement>('button.remove');
+		const target =
+			buttons?.[removedIndex] ??
+			buttons?.[removedIndex - 1] ??
+			form?.querySelector<HTMLButtonElement>('button.editor-add');
+		target?.focus();
+	}
 </script>
 
 <div class="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
@@ -27,7 +41,7 @@
 		</span>
 		<div class="flex items-center gap-2">
 			<MoveControls {index} {count} {label} {onMove} />
-			<button type="button" class="remove text-sm" aria-label={`Remove ${label}`} onclick={onRemove}>Remove</button>
+			<button type="button" class="remove text-sm" aria-label={`Remove ${label}`} onclick={remove}>Remove</button>
 		</div>
 	</div>
 	{@render children()}
