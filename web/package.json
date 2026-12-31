@@ -36,6 +36,6 @@
     "#lib/*": "./src/lib/*"
   },
   "dependencies": {
-    "smithui": "file:vendor/smithui-0.4.0.tgz"
+    "smithui": "file:vendor/smithui-0.4.1.tgz"
   }
 }
