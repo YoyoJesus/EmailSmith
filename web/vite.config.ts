@@ -30,6 +30,7 @@ export default defineConfig({
           "img-src": ["self", "data:", "https:"],
           "font-src": ["self"],
           "connect-src": ["self"],
+          "frame-src": ["https://jobs.toolsmith.online"],
           "object-src": ["none"],
           "base-uri": ["self"],
           "form-action": ["self"],

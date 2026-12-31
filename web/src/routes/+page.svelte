@@ -13,6 +13,7 @@
 		STORAGE_KEY,
 		type SignatureLibrary,
 	} from '#lib/store.js';
+	import { jobIdFromHash } from '#lib/jobsmith.js';
 	import { footerStore } from '#lib/footer-store.js';
 	import { OWNED_LOCAL_STORAGE_KEYS, removeOwnedStorageKeys } from '#lib/clear-browser-data.js';
 	import { generateSignatureHtml } from '#lib/html-generator.js';
@@ -23,6 +24,7 @@
 	import { defaultSignatureData, type SignatureData } from '#lib/types.js';
 	import AppHeader, { type ViewMode } from '#lib/components/AppHeader.svelte';
 	import AppFooter from '#lib/components/AppFooter.svelte';
+	import JobSmithBar from '#lib/components/JobSmithBar.svelte';
 	import ClearDataModal from '#lib/components/ClearDataModal.svelte';
 	import PreviewPanel from '#lib/components/PreviewPanel.svelte';
 	import TabBar, { type EditorTab } from '#lib/components/TabBar.svelte';
@@ -44,6 +46,7 @@
 	let copyStatus = $state('');
 	let clearDataOpen = $state(false);
 	let loaded = $state(false);
+	let jobId = $state<string | null>(null);
 	let copied: { action: CopyAction; outcome: CopyOutcome } | null = $state(null);
 	let statusTimer: ReturnType<typeof setTimeout> | undefined;
 	let skipNextPersistence = false;
@@ -108,6 +111,7 @@
 		// The prerendered form accepts typing before this runs, so a first visit keeps what was typed.
 		loadSaved(true);
 		footerStore.loadFromStorage();
+		jobId = jobIdFromHash(location.hash);
 		loaded = true;
 	});
 
@@ -156,23 +160,30 @@
 		announce(`Deleted ${name}.`);
 	}
 
-	async function importFile(file: File) {
+	/** Adds the signature in `file` and selects it, or returns why it could not. */
+	async function addFromFile(file: File): Promise<string | null> {
 		const result = file.size <= 5 * 1024 * 1024 ? importSignature(await file.text()) : ({ ok: false } as const);
-		if (!result.ok) {
-			announce('That file is not an EmailSmith signature export.');
-			return;
-		}
+		if (!result.ok) return 'That file is not an EmailSmith signature export.';
+		if (!canAddSignature(library)) return 'Your list of signatures is full. Delete one, then try again.';
 		addAndSelect(addSignature(library, result.name, result.data));
 		announce(`Imported ${active.name}.`);
+		return null;
+	}
+
+	async function importFile(file: File) {
+		const problem = await addFromFile(file);
+		if (problem) announce(problem);
+	}
+
+	function signatureFile() {
+		const signature = { ...$state.snapshot(active), data: $state.snapshot(data) };
+		return { name: `${fileStem(signature.name)}.emailsmith.json`, content: exportSignature(signature) };
 	}
 
 	function exportFile() {
-		const signature = { ...$state.snapshot(active), data: $state.snapshot(data) };
-		downloadBlob(
-			new Blob([exportSignature(signature)], { type: 'application/json' }),
-			`${fileStem(signature.name)}.emailsmith.json`,
-		);
-		announce(`Exported ${signature.name}.`);
+		const { name, content } = signatureFile();
+		downloadBlob(new Blob([content], { type: 'application/json' }), name);
+		announce(`Exported ${active.name}.`);
 	}
 
 	async function download(kind: DownloadKind) {
@@ -258,7 +269,7 @@
 	];
 </script>
 
-<svelte:window onstorage={onStorage} />
+<svelte:window onstorage={onStorage} onhashchange={() => (jobId = jobIdFromHash(location.hash))} />
 
 <div class="min-h-screen bg-gray-100 flex flex-col lg:h-screen lg:overflow-hidden">
 	<AppHeader
@@ -271,6 +282,10 @@
 		onDownload={download}
 		onClearData={() => (clearDataOpen = true)}
 	/>
+
+	{#if jobId}
+		{#key jobId}<JobSmithBar {jobId} onLoad={addFromFile} getFile={signatureFile} {announce} />{/key}
+	{/if}
 
 	<!-- Main content -->
 	<main class="w-full max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 lg:flex-1 lg:min-h-0">
