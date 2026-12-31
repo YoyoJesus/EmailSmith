@@ -2,7 +2,9 @@
 	<div class="mx-auto max-w-7xl px-4 py-10 text-gray-700 sm:px-6 lg:px-8">
 		<div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
 			<div>
-				<h2 id="signature-guide" class="text-2xl font-bold text-gray-900">How to make an email signature</h2>
+				<h2 id="signature-guide" tabindex="-1" class="text-2xl font-bold text-gray-900">
+					How to make an email signature
+				</h2>
 				<ol class="mt-4 list-decimal space-y-3 pl-5 leading-relaxed">
 					<li>
 						Enter your name, role, and contact details. Add a photo, social links, or a call to action if helpful.

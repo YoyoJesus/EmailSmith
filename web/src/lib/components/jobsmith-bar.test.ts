@@ -110,6 +110,26 @@ it("loads the JobSmith page only when the address has a job ID", () => {
   expect(frame()?.getAttribute("src")).toBe(JOBSMITH_BRIDGE_URL);
 });
 
+it("opens the signature guide without losing the linked JobSmith job", async () => {
+  await link(null);
+  const guide = document.getElementById("signature-guide")!;
+  const scroll = vi.fn();
+  guide.scrollIntoView = scroll;
+  const jump = document.querySelector<HTMLAnchorElement>(
+    'a[href="#signature-guide"]',
+  )!;
+
+  jump.click();
+  await new Promise((resolve) => setTimeout(resolve));
+  flushSync();
+
+  expect(document.activeElement).toBe(guide);
+  expect(scroll).toHaveBeenCalledOnce();
+  expect(location.hash).toBe("#job=job-1");
+  expect(button("Load from job")).toBeDefined();
+  expect(button("Save to job")).toBeDefined();
+});
+
 it("names the job and adds its signature without replacing one", async () => {
   await link({ name: "a.json", content });
   expect(document.body.textContent).toContain("Developer at Example Inc");
