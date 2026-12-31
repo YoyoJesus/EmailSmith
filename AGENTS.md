@@ -69,6 +69,7 @@ Creating a pull request through the GitHub API, `gh pr create`, or an agent inte
 
 - The deployable SvelteKit application lives in `web/`; run Node and npm commands there.
 - Shared browser code belongs in `web/src/lib/` and SvelteKit routes in `web/src/routes/`.
+- Shared components and global styles come from SmithUI, packed in `web/vendor/`. Change them in the SmithUI repository, not here.
 - Static assets belong in `web/static/`. Documentation and examples belong in `docs/`.
 - Root community files and `.github/` contain public project policy and contribution templates. Keep the root `README.md` canonical; `web/README.md` remains a short workspace pointer.
 

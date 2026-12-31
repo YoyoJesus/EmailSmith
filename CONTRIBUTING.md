@@ -32,6 +32,7 @@ npm run dev
 
 - The deployable SvelteKit application lives in `web/`; run Node and npm commands there.
 - Shared browser code belongs in `web/src/lib/` and SvelteKit routes in `web/src/routes/`.
+- Shared components and global styles come from SmithUI, packed in `web/vendor/`. Change them in the SmithUI repository, not here.
 - Static browser assets belong in `web/static/`. Documentation and examples belong in `docs/`.
 - The root `README.md` is canonical; `web/README.md` stays a short workspace pointer.
 
