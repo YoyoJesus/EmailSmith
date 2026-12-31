@@ -31,10 +31,7 @@
 			{#each layouts as option (option.id)}
 				<button
 					type="button"
-					class="layout-option flex flex-col items-center gap-2 border bg-white text-sm {data.layout.layout ===
-					option.id
-						? 'border-blue-500 text-blue-700 ring-1 ring-blue-500'
-						: 'border-gray-200 text-gray-700 hover:border-gray-300'}"
+					class="editor-choice flex-col! items-center!"
 					aria-pressed={data.layout.layout === option.id}
 					onclick={() => (data.layout.layout = option.id)}
 				>
@@ -71,8 +68,8 @@
 				</select>
 			</div>
 			<div class="editor-span">
-				<label class="flex cursor-pointer items-center gap-2 font-normal">
-					<input type="checkbox" bind:checked={data.layout.showSignoff} class="h-4 w-4 rounded accent-blue-600" />
+				<label class="editor-check">
+					<input type="checkbox" bind:checked={data.layout.showSignoff} />
 					Show sign-off text
 				</label>
 				{#if data.layout.showSignoff}
@@ -90,16 +87,3 @@
 		</div>
 	</section>
 </div>
-
-<style>
-	/* The global button rule in app.css is unlayered, so sizes are set here rather than with utilities. */
-	.layout-option {
-		padding: 0.75rem;
-		border-radius: 0.5rem;
-	}
-
-	.layout-option:focus-visible {
-		outline: 2px solid var(--color-blue-500);
-		outline-offset: 1px;
-	}
-</style>

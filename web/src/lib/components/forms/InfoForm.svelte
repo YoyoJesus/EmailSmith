@@ -1,8 +1,8 @@
 <script lang="ts">
+	import { EntryCard } from 'smithui';
 	import type { SignatureData } from '#lib/types.js';
 	import { MAX_LIST_LENGTH, MAX_TEXT_LENGTH, MAX_URL_LENGTH } from '#lib/signature-schema.js';
 	import { moveAt } from '#lib/reorder.js';
-	import EntryCard from '../EntryCard.svelte';
 
 	let { data = $bindable() }: { data: SignatureData } = $props();
 	const uid = $props.id();
@@ -35,7 +35,7 @@
 				/>
 			</div>
 			<div>
-				<label for={`${uid}-pronouns`}>Pronouns <span class="font-normal text-gray-400">(optional)</span></label>
+				<label for={`${uid}-pronouns`}>Pronouns <span class="font-normal text-gray-500">(optional)</span></label>
 				<input
 					id={`${uid}-pronouns`}
 					type="text"
@@ -71,7 +71,7 @@
 			</div>
 			<div class="editor-span">
 				<label for={`${uid}-subtitle-url`}>
-					Organization URL <span class="font-normal text-gray-400">(optional)</span>
+					Organization URL <span class="font-normal text-gray-500">(optional)</span>
 				</label>
 				<input
 					id={`${uid}-subtitle-url`}
@@ -126,7 +126,7 @@
 				</div>
 				<div class="editor-span">
 					<label for={`${uid}-${i}-url`}>
-						Organization URL <span class="font-normal text-gray-400">(optional)</span>
+						Organization URL <span class="font-normal text-gray-500">(optional)</span>
 					</label>
 					<input
 						id={`${uid}-${i}-url`}

@@ -1,10 +1,10 @@
 <script lang="ts">
+	import { EntryCard } from 'smithui';
 	import { socialPlatforms, type SignatureData, type SocialPlatform } from '#lib/types.js';
 	import { MAX_LIST_LENGTH, MAX_TEXT_LENGTH, MAX_URL_LENGTH } from '#lib/signature-schema.js';
 	import { getSocialIcon } from '#lib/social-icons.js';
 	import { resolveSocialUrl } from '#lib/links.js';
 	import { moveAt } from '#lib/reorder.js';
-	import EntryCard from '../EntryCard.svelte';
 
 	let { data = $bindable() }: { data: SignatureData } = $props();
 	const uid = $props.id();

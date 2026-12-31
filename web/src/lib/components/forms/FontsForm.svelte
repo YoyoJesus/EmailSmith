@@ -47,7 +47,6 @@
 						min={size.min}
 						max={size.max}
 						step="1"
-						class="w-full accent-blue-600"
 					/>
 				</div>
 			{/each}

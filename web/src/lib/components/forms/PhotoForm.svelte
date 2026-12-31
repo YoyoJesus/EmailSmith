@@ -58,7 +58,6 @@
 					onchange={handleImageUpload}
 					disabled={processing}
 					aria-describedby={`${uid}-upload-hint`}
-					class="block w-full text-sm text-gray-600 file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-gray-300 file:bg-white file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-100"
 				/>
 				<p id={`${uid}-upload-hint`} class="mt-1 text-xs text-gray-500">
 					Cropped to a square and resized to {IMAGE_SIZE_LIMITS.max * 2}px. Stored in this browser's localStorage only.
@@ -73,7 +72,7 @@
 		</div>
 		<div>
 			<label for={`${uid}-image-url`}>
-				Hosted image URL <span class="font-normal text-gray-400">(recommended)</span>
+				Hosted image URL <span class="font-normal text-gray-500">(recommended)</span>
 			</label>
 			<input
 				id={`${uid}-image-url`}
@@ -106,7 +105,6 @@
 					min={IMAGE_SIZE_LIMITS.min}
 					max={IMAGE_SIZE_LIMITS.max}
 					step="5"
-					class="w-full accent-blue-600"
 				/>
 			</div>
 			<div>

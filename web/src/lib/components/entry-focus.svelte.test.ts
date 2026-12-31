@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { mount, tick, unmount } from "svelte";
+import { flushSync, mount, tick, unmount } from "svelte";
 import { afterEach, describe, expect, it } from "vitest";
 import { defaultSignatureData } from "#lib/types.js";
 import InfoForm from "./forms/InfoForm.svelte";
@@ -43,6 +43,7 @@ for (const [list, Form, addLabel] of [
         url: "",
       }));
       component = mount(Form, { target: document.body, props: { data } });
+      flushSync();
     }
 
     for (const [position, index, target] of [
