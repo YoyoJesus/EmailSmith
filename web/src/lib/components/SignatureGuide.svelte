@@ -15,6 +15,11 @@
 						client that accepts a signature file, choose <strong>More → Download → HTML file</strong>.
 					</li>
 				</ol>
+				<p class="mt-4">
+					<a class="font-medium text-blue-700 underline underline-offset-4" href="/gmail-signature/">
+						How to add an HTML signature to Gmail
+					</a>
+				</p>
 			</div>
 			<figure class="w-fit max-w-full rounded-lg border border-gray-200 bg-gray-50 p-4">
 				<img
