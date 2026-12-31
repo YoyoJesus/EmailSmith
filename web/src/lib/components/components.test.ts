@@ -3,8 +3,7 @@ import { flushSync, mount, unmount } from "svelte";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MAX_LIST_LENGTH, MAX_TEXT_LENGTH } from "#lib/signature-schema.js";
 import { defaultSignatureData } from "#lib/types.js";
-import AppHeader from "./AppHeader.svelte";
-import TabBar from "./TabBar.svelte";
+import Page from "../../routes/+page.svelte";
 import InfoForm from "./forms/InfoForm.svelte";
 import ContactForm from "./forms/ContactForm.svelte";
 import SocialForm from "./forms/SocialForm.svelte";
@@ -16,119 +15,79 @@ afterEach(() => {
   if (component) unmount(component);
   component = undefined;
   document.body.innerHTML = "";
+  vi.unstubAllGlobals();
 });
 
-function header(props: Partial<Record<string, unknown>> = {}) {
-  const handlers = {
-    onCopySignature: vi.fn(),
-    onCopyHtml: vi.fn(),
-    onCopyTypst: vi.fn(),
-    onDownload: vi.fn(),
-    onClearData: vi.fn(),
-  };
-  component = mount(AppHeader, {
-    target: document.body,
-    props: {
-      viewMode: "preview",
-      copyStatus: "",
-      copied: null,
-      ...handlers,
-      ...props,
-    },
-  });
-  const copyButton = [...document.querySelectorAll("button")].find((b) =>
-    /Cop/.test(b.textContent ?? ""),
+function button(label: string) {
+  return [...document.querySelectorAll("button")].find((b) =>
+    b.textContent?.trim().startsWith(label),
   )!;
-  return { handlers, copyButton };
 }
 
-describe("AppHeader copy feedback", () => {
-  it("calls the signature copy handler", () => {
-    const { handlers, copyButton } = header();
-    expect(copyButton.textContent?.trim()).toBe("Copy signature");
-    copyButton.click();
-    expect(handlers.onCopySignature).toHaveBeenCalledOnce();
+function openPage(clipboard: Partial<Clipboard>) {
+  vi.stubGlobal("navigator", { clipboard });
+  document.execCommand = () => false;
+  component = mount(Page, { target: document.body });
+  flushSync();
+}
+
+describe("Copy feedback", () => {
+  const status = () => document.querySelector('header [role="status"]')!;
+
+  it("marks the signature button and announces a rich copy", async () => {
+    vi.stubGlobal("ClipboardItem", class {});
+    openPage({ write: async () => {} });
+    expect(status().getAttribute("aria-live")).toBe("polite");
+    button("Copy signature").click();
+    await vi.waitFor(() => expect(button("Copied")).toBeDefined());
+    expect(status().textContent?.trim()).toBe("Signature copied to clipboard.");
   });
 
-  it("only marks the signature button for signature copies", () => {
-    expect(
-      header({ copied: { action: "html", outcome: "copied" } }).copyButton
-        .textContent,
-    ).toContain("Copy signature");
+  it("distinguishes the plain-text fallback and failure", async () => {
+    const writeText = vi.fn(async () => {});
+    openPage({ writeText });
+    button("Copy signature").click();
+    await vi.waitFor(() => expect(button("Copied as HTML")).toBeDefined());
+    writeText.mockRejectedValue(new Error("blocked"));
+    button("Copied as HTML").click();
+    await vi.waitFor(() => expect(button("Copy failed")).toBeDefined());
   });
 
-  it("distinguishes rich copy, fallback, and failure", () => {
-    expect(
-      header({ copied: { action: "signature", outcome: "copied" } }).copyButton
-        .textContent,
-    ).toContain("Copied");
-    unmount(component!);
-    document.body.innerHTML = "";
-    expect(
-      header({ copied: { action: "signature", outcome: "fallback" } })
-        .copyButton.textContent,
-    ).toContain("Copied as HTML");
-  });
-
-  it("shows the status message in a live region", () => {
-    header({ copyStatus: "HTML copied to clipboard." });
-    const status = document.querySelector('[role="status"]');
-    expect(status?.getAttribute("aria-live")).toBe("polite");
-    expect(status?.textContent?.trim()).toBe("HTML copied to clipboard.");
-  });
-
-  it("runs menu copy actions", async () => {
-    const { handlers } = header();
-    document
-      .querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')!
-      .click();
-    await Promise.resolve();
+  it("copies Typst from the menu without marking the signature button", async () => {
+    const writeText = vi.fn(async (_text: string) => {});
+    openPage({ writeText });
+    button("More").click();
     flushSync();
-    const item = [...document.querySelectorAll('[role="menuitem"]')].find(
-      (el) => el.textContent?.includes("Copy Typst"),
-    ) as HTMLElement;
-    item.click();
-    expect(handlers.onCopyTypst).toHaveBeenCalledOnce();
-    expect(handlers.onCopySignature).not.toHaveBeenCalled();
+    button("Copy Typst").click();
+    await vi.waitFor(() =>
+      expect(status().textContent?.trim()).toBe("Typst copied to clipboard."),
+    );
+    expect(writeText.mock.lastCall![0]).toContain("#set page");
+    expect(button("Copy signature")).toBeDefined();
   });
 });
 
-describe("TabBar", () => {
-  const tabs = [
-    { id: "info", label: "Info", group: "content" },
-    { id: "photo", label: "Photo", group: "content" },
-    { id: "colors", label: "Colors", group: "appearance" },
-  ] as const;
-
-  it("exposes tabs with selection state and arrow-key navigation", async () => {
-    const props = { activeTab: "info" };
-    component = mount(TabBar, {
-      target: document.body,
-      props: {
-        tabs: [...tabs],
-        idPrefix: "t",
-        get activeTab() {
-          return props.activeTab;
-        },
-        set activeTab(value: string) {
-          props.activeTab = value;
-        },
-      },
-    });
-
-    const tablist = document.querySelector('[role="tablist"]')!;
-    const all = [...document.querySelectorAll('[role="tab"]')];
-    expect(all.map((t) => t.getAttribute("aria-selected"))).toEqual([
-      "true",
-      "false",
-      "false",
-    ]);
-    expect(all[0].getAttribute("aria-controls")).toBe("t-panel");
-
-    tablist.dispatchEvent(
+describe("Page wiring", () => {
+  it("labels the editor panel with the tab chosen by keyboard", () => {
+    openPage({});
+    const info = document.querySelector('[role="tab"]')!;
+    info.dispatchEvent(
       new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
     );
-    expect(props.activeTab).toBe("colors");
+    flushSync();
+    const panel = document.getElementById("editor-panel")!;
+    const tab = document.getElementById(panel.getAttribute("aria-labelledby")!);
+    expect(tab?.textContent?.trim()).toBe("Colors");
+    expect(tab?.getAttribute("aria-controls")).toBe(panel.id);
+    expect(panel.querySelector("h2")?.textContent).toBe("Color Settings");
+  });
+
+  it("moves focus to the menu button when the footer hides", () => {
+    openPage({});
+    button("Hide footer").click();
+    flushSync();
+    expect(document.querySelector("footer")).toBeNull();
+    expect(document.activeElement).toBe(button("More"));
   });
 });
 

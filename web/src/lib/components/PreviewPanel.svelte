@@ -1,6 +1,9 @@
+<script lang="ts" module>
+	export type ViewMode = 'preview' | 'html' | 'typst';
+</script>
+
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { ViewMode } from './AppHeader.svelte';
 	import { CLIENT_MODES, simulateClient, type ClientMode, type CompatibilityWarning } from '#lib/email-compat.js';
 	import InstallGuide from './InstallGuide.svelte';
 
@@ -139,7 +142,7 @@
 		filter: invert(1) hue-rotate(180deg);
 	}
 
-	/* The global button rule in app.css is unlayered, so sizes are set here rather than with utilities. */
+	/* The global button rule in SmithUI is unlayered, so sizes are set here rather than with utilities. */
 	.segment {
 		padding: 0.25rem 0.625rem;
 	}

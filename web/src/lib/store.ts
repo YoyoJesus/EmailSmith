@@ -4,6 +4,13 @@ import { defaultSignatureData, type SignatureData } from "./types";
 /** Version 1 stored a single SignatureData object under this key. It is migrated and removed on first load. */
 export const LEGACY_STORAGE_KEY = "email-signature-data";
 export const STORAGE_KEY = "emailsmith-signatures";
+/** A display preference only: whether the footer is hidden. */
+export const FOOTER_STORAGE_KEY = "footerCollapsed";
+export const OWNED_LOCAL_STORAGE_KEYS = [
+  STORAGE_KEY,
+  LEGACY_STORAGE_KEY,
+  FOOTER_STORAGE_KEY,
+] as const;
 export const STORAGE_VERSION = 2;
 
 export interface SavedSignature {

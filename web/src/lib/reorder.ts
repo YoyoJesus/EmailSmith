@@ -1,4 +1,4 @@
-export type MoveDirection = -1 | 1;
+import type { MoveDirection } from "smithui";
 
 /** Return a new array with one adjacent move, or the original array at a boundary. */
 export function moveAt<T>(
