@@ -127,7 +127,13 @@
 <header class="relative z-30 bg-white shadow-sm">
 	<div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
 		<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-			<h1 class="text-xl lg:text-2xl font-bold text-gray-900">EmailSmith</h1>
+			<div>
+				<div class="flex items-center gap-3 text-sm">
+					<p class="font-semibold text-gray-600">EmailSmith</p>
+					<a class="text-blue-700 underline underline-offset-4" href="#signature-guide">How it works</a>
+				</div>
+				<h1 class="text-xl font-bold text-gray-900 lg:text-2xl">Free email signature generator</h1>
+			</div>
 			<div class="relative ml-auto flex items-center gap-2 max-sm:w-full max-sm:flex-wrap">
 				<div class="flex rounded-md bg-gray-200 p-0.5" role="group" aria-label="Right panel view">
 					{#each viewModes as mode (mode.id)}
