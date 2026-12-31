@@ -6,6 +6,7 @@
 	import { tick } from 'svelte';
 	import { nextMenuIndex } from '#lib/menu-navigation.js';
 	import { footerStore } from '#lib/footer-store.js';
+	import { jobIdFromHash } from '#lib/jobsmith.js';
 	import type { CopyAction, CopyOutcome } from '#lib/clipboard.js';
 	import type { DownloadKind } from '#lib/download.js';
 
@@ -74,6 +75,15 @@
 		footerStore.saveToStorage();
 	}
 
+	function openGuide(event: MouseEvent) {
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !jobIdFromHash(location.hash)) return;
+		const guide = document.getElementById('signature-guide');
+		if (!guide) return;
+		event.preventDefault();
+		guide.focus({ preventScroll: true });
+		guide.scrollIntoView();
+	}
+
 	function onMenuButtonKeydown(event: KeyboardEvent) {
 		if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
 		event.preventDefault();
@@ -127,7 +137,15 @@
 <header class="relative z-30 bg-white shadow-sm">
 	<div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
 		<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-			<h1 class="text-xl lg:text-2xl font-bold text-gray-900">EmailSmith</h1>
+			<div>
+				<div class="flex items-center gap-3 text-sm">
+					<p class="font-semibold text-gray-600">EmailSmith</p>
+					<a class="text-blue-700 underline underline-offset-4" href="#signature-guide" onclick={openGuide}>
+						How it works
+					</a>
+				</div>
+				<h1 class="text-xl font-bold text-gray-900 lg:text-2xl">Free email signature generator</h1>
+			</div>
 			<div class="relative ml-auto flex items-center gap-2 max-sm:w-full max-sm:flex-wrap">
 				<div class="flex rounded-md bg-gray-200 p-0.5" role="group" aria-label="Right panel view">
 					{#each viewModes as mode (mode.id)}
