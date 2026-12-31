@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   LEGACY_STORAGE_KEY,
+  OWNED_LOCAL_STORAGE_KEYS,
   STORAGE_KEY,
   activeSignature,
   addSignature,
@@ -26,6 +27,14 @@ function memoryStorage(initial: Record<string, string> = {}) {
     },
   };
 }
+
+it("deletes the signature, older signature, and footer keys", () => {
+  expect(OWNED_LOCAL_STORAGE_KEYS).toEqual([
+    "emailsmith-signatures",
+    "email-signature-data",
+    "footerCollapsed",
+  ]);
+});
 
 function jane() {
   const data = structuredClone(defaultSignatureData);
