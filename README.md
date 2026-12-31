@@ -16,14 +16,23 @@ EmailSmith is a browser-based email signature designer with a live preview and e
 - Follow short install steps for Gmail, Outlook, Apple Mail, and Thunderbird.
 - Keep several named signatures (for example work and school) and switch between them.
 - Export a signature as a JSON file and import it in another browser or share it as a team template.
+- Open a job's signature from [JobSmith](https://jobs.toolsmith.online) and save changes back to it (see below).
 - Enter social profiles as a username or a full URL. LinkedIn and Reddit also accept short paths like `in/janedoe` and `u/janedoe`, with or without a leading slash.
 - Keep work between visits using browser storage, and delete it from the More menu when you are done.
 
 ## Privacy and storage
 
-EmailSmith is a static SvelteKit application. Signature fields and uploaded profile images are processed in the browser and stored in that browser's `localStorage`; the project has no application server or database. Uploaded photos are cropped to a square and resized to 300 pixels before they are saved so they fit within browser storage limits. If saving fails, for example because storage is full or blocked, the editor shows a warning. Export and import read and write JSON files on your device only.
+EmailSmith is a static SvelteKit application. Signature fields and uploaded profile images are processed in the browser and stored in that browser's `localStorage`; the project has no application server or database. Uploaded photos are cropped to a square and resized to 300 pixels before they are saved so they fit within browser storage limits. If saving fails, for example because storage is full or blocked, the editor shows a warning. Export and import read and write JSON files on your device only. A page from `jobs.toolsmith.online` is loaded only when the link has a JobSmith job ID, and no signature content is sent to its server.
 
 Browser storage is convenient, not a secure vault. Avoid entering secrets, and remember that clearing site data or using another browser removes access to saved signature data. **More > Delete saved data** removes every saved signature and the footer preference this app saved in the current browser. Exported JSON files contain your signature details and any uploaded photo, so treat them as personal data. A hosted image URL is generally more compatible with email clients than a browser-uploaded image embedded as a data URL.
+
+## JobSmith link
+
+Open `https://email.toolsmith.online/#job=JOB_ID` to link the editor to a [JobSmith](https://jobs.toolsmith.online) job. **Load from job** adds the job's signature as a new saved signature and never replaces an existing one. **Save to job** replaces the signature attached to that job with the selected one.
+
+This uses a hidden JobSmith page. The two pages exchange the job's company, role, and signature, including any uploaded photo, inside your browser. The job ID stays in the URL fragment, which is not sent to a server. The copy saved in JobSmith stays there when you delete saved data in EmailSmith.
+
+Safari gives the hidden page separate storage, so it cannot find the job there. Use **Export** and attach the file in JobSmith instead. The link also works only on `https://email.toolsmith.online`, not on localhost or preview deployments.
 
 ## Local development
 
@@ -56,7 +65,7 @@ Run these from `web/`:
 
 ## Deployment
 
-The production target is Vercel with `web/` configured as the project root. SvelteKit uses the static adapter and prerenders the single page to `web/build/index.html`. A Content-Security-Policy is generated at build time from `web/vite.config.ts`, and `web/vercel.json` adds anti-framing and other response headers.
+The production target is Vercel with `web/` configured as the project root. SvelteKit uses the static adapter and prerenders the single page to `web/build/index.html`. A Content-Security-Policy is generated at build time from `web/vite.config.ts` (`https://jobs.toolsmith.online` is the only site it may frame), and `web/vercel.json` adds anti-framing and other response headers.
 
 ## Contributing and security
 
