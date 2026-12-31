@@ -14,6 +14,7 @@ EmailSmith is a browser-based email signature designer with a live preview and e
 - Download the signature as an HTML file, a Typst file, or a PNG image.
 - Preview approximations of dark mode, blocked images, and classic Outlook, with warnings for settings that common clients do not support.
 - Follow short install steps for Gmail, Outlook, Apple Mail, and Thunderbird.
+- See the [Gmail signature guide](https://email.toolsmith.online/gmail-signature/) for setup, defaults, and troubleshooting.
 - Keep several named signatures (for example work and school) and switch between them.
 - Export a signature as a JSON file and import it in another browser or share it as a team template.
 - Open a job's signature from [JobSmith](https://jobs.toolsmith.online) and save changes back to it (see below).
@@ -65,7 +66,7 @@ Run these from `web/`:
 
 ## Deployment
 
-The production target is Vercel with `web/` configured as the project root. SvelteKit uses the static adapter and prerenders the single page to `web/build/index.html`. A Content-Security-Policy is generated at build time from `web/vite.config.ts` (`https://jobs.toolsmith.online` is the only site it may frame), and `web/vercel.json` adds anti-framing and other response headers.
+The production target is Vercel with `web/` configured as the project root. SvelteKit uses the static adapter and prerenders the editor and Gmail guide to `web/build/`. A Content-Security-Policy is generated at build time from `web/vite.config.ts` (`https://jobs.toolsmith.online` is the only site it may frame), and `web/vercel.json` adds anti-framing and other response headers.
 
 ## Contributing and security
 

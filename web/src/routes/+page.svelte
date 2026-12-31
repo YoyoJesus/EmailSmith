@@ -1,5 +1,6 @@
 <script lang="ts">
 	import HomeMetadata from '#lib/components/HomeMetadata.svelte';
+	import MobileWarning from '#lib/components/MobileWarning.svelte';
 	import SignatureGuide from '#lib/components/SignatureGuide.svelte';
 	import { onMount, untrack } from 'svelte';
 	import {
@@ -274,6 +275,7 @@
 <HomeMetadata />
 <svelte:window onstorage={onStorage} onhashchange={() => (jobId = jobIdFromHash(location.hash))} />
 
+<MobileWarning />
 <div class="min-h-screen bg-gray-100 flex flex-col lg:h-screen lg:overflow-hidden">
 	<AppHeader
 		bind:viewMode

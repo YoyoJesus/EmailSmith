@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { mount, unmount } from "svelte";
 import { expect, it } from "vitest";
+import GmailGuide from "../../routes/gmail-signature/+page.svelte";
 import HomeMetadata from "./HomeMetadata.svelte";
 import SignatureGuide from "./SignatureGuide.svelte";
 
@@ -34,7 +35,9 @@ it("lists the canonical URL in the sitemap advertised by robots.txt", () => {
   const sitemap = readFileSync(join("static", "sitemap.xml"), "utf8");
   const xml = new DOMParser().parseFromString(sitemap, "application/xml");
   expect(xml.documentElement.localName).toBe("urlset");
-  expect(xml.querySelector("loc")?.textContent).toBe(origin);
+  expect(
+    [...xml.querySelectorAll("loc")].map((loc) => loc.textContent),
+  ).toEqual([origin, `${origin}gmail-signature/`]);
 });
 
 it("offers a sample signature and a Toolsmith link outside the optional footer", async () => {
@@ -50,5 +53,30 @@ it("offers a sample signature and a Toolsmith link outside the optional footer",
     expect(sample?.getAttribute("alt")).toContain("Jordan Lee");
   } finally {
     await unmount(guide);
+  }
+});
+
+it("connects the editor guide and the canonical Gmail guide", async () => {
+  const homeGuide = mount(SignatureGuide, { target: document.body });
+  const gmailGuide = mount(GmailGuide, { target: document.body });
+  try {
+    expect(
+      document.querySelector('a[href="/gmail-signature/"]')?.textContent,
+    ).toContain("Gmail");
+    expect(
+      document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+    ).toBe(`${origin}gmail-signature/`);
+    expect(document.querySelector("article h1")?.textContent).toBe(
+      "How to add an HTML signature to Gmail",
+    );
+    expect(document.querySelector('article a[href="/"]')).not.toBeNull();
+    expect(
+      document.querySelector(
+        'article a[href*="support.google.com/mail/answer/11468381"]',
+      ),
+    ).not.toBeNull();
+  } finally {
+    await unmount(gmailGuide);
+    await unmount(homeGuide);
   }
 });
